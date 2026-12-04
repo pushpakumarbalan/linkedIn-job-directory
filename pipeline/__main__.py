@@ -6,6 +6,8 @@
   lca        rebuild H-1B sponsorship data from DOL files    (quarterly)
   validate   check data files (CI)
   smoke      fetch a few real boards per ATS (adapter health check)
+  probe      check one board, e.g. probe greenhouse anthropic
+  report     data-quality report for the current state
   metrics    save a project metrics snapshot                 (weekly)
   demo       build the site from bundled sample data (no network needed)
 """
@@ -40,6 +42,9 @@ def main(argv=None) -> int:
     d.add_argument("--limit", type=int)
     d.add_argument("--force", action="store_true", help="re-probe companies checked recently")
     d.add_argument("--report", type=Path, help="write a markdown report here")
+    d.add_argument("--json", type=Path, help="write the raw results as JSON here")
+    d.add_argument("--dry-run", action="store_true", help="only report; don't change any files")
+    d.add_argument("--names", nargs="*", help="only these companies (also re-checks ones that have a board)")
 
     l = sub.add_parser("lca")
     l.add_argument("files", nargs="*", type=Path,
@@ -52,6 +57,11 @@ def main(argv=None) -> int:
     s.add_argument("--per-ats", type=int, default=2)
     s.add_argument("--strict", action="store_true", help="exit 1 if any adapter fails everywhere")
     sub.add_parser("metrics")
+    pr = sub.add_parser("probe")
+    pr.add_argument("ats")
+    pr.add_argument("slug")
+    rp = sub.add_parser("report")
+    rp.add_argument("--state", type=Path, default=DEFAULT_STATE)
 
     dm = sub.add_parser("demo")
     dm.add_argument("--out", type=Path, default=DEFAULT_OUT)
@@ -70,11 +80,14 @@ def main(argv=None) -> int:
         print(json.dumps({k: stats[k] for k in ("open_jobs", "ai_jobs", "new_24h", "companies_live")}))
     elif args.cmd == "discover":
         from .discover import report, run
-        result = run(limit=args.limit, force=args.force)
+        result = run(limit=args.limit, force=args.force, names=args.names, dry_run=args.dry_run,
+                     include_mapped=bool(args.names))
         text = report(result)
         print(text)
         if args.report:
             args.report.write_text(text + "\n")
+        if args.json:
+            args.json.write_text(json.dumps(result, indent=1) + "\n")
         _github_output(found=len(result["found"]))
     elif args.cmd == "lca":
         from .lca_cli import run as lca_run
@@ -98,6 +111,17 @@ def main(argv=None) -> int:
         if dead:
             print(f"::warning::adapters failing on every sampled board: {', '.join(dead)}")
         return 1 if (dead and args.strict) else 0
+    elif args.cmd == "probe":
+        from . import ats
+        try:
+            count, name, texts = ats.get(args.ats).probe(args.slug)
+            print(json.dumps({"jobs": count, "board_name": name, "sample": (texts or [""])[0][:200]}))
+        except Exception as e:
+            print(f"{type(e).__name__}: {e}")
+            return 1
+    elif args.cmd == "report":
+        from .qa import report as qa_report
+        print(qa_report(args.state))
     elif args.cmd == "metrics":
         from .metrics import snapshot
         print(snapshot())

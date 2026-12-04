@@ -43,6 +43,5 @@ def parse(j: dict, slug: str) -> dict:
 
 def probe(slug: str):
     data = fetch_json(API.format(slug=slug), retries=0) or {}
-    if "jobs" not in data:
-        return 0, None
-    return len(data["jobs"]), None
+    jobs = [j for j in data.get("jobs", []) if j.get("isListed", True)]
+    return len(jobs), None, [j.get("descriptionPlain") or "" for j in jobs[:20]]

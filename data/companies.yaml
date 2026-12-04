@@ -138,8 +138,6 @@
   lca_entities: [Apple Inc.]
   linkedin: https://www.linkedin.com/company/apple/jobs/
 - name: Applied Intuition
-  ats: greenhouse
-  slug: appliedintuition
   tags:
   - ai-apps
 - name: Applied Materials
@@ -357,8 +355,6 @@
 - name: Celonis
   linkedin: https://www.linkedin.com/company/celonis/jobs/
 - name: Cerebras Systems
-  ats: greenhouse
-  slug: cerebrassystems
   tags:
   - ai-chips
 - name: Ceridian
@@ -681,8 +677,6 @@
   tags:
   - ai-apps
 - name: Fireworks AI
-  ats: greenhouse
-  slug: fireworksai
   tags:
   - ai-infra
 - name: Fiverr
@@ -1143,8 +1137,6 @@
   linkedin: https://www.linkedin.com/company/mirohq/jobs/
 - name: Mistral AI
   linkedin: https://www.linkedin.com/company/mistralai/jobs/
-  ats: lever
-  slug: mistral
   tags:
   - ai-lab
 - name: Mitsubishi Electric Research Laboratories
@@ -1256,9 +1248,8 @@
 - name: Nutanix
   linkedin: https://www.linkedin.com/company/nutanix/jobs/
 - name: NVIDIA
+  careers: https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite
   linkedin: https://www.linkedin.com/company/nvidia/jobs/
-  ats: workday
-  slug: nvidia.wd5/NVIDIAExternalCareerSite
   tags:
   - ai-chips
 - name: NXP Semiconductors
@@ -1938,8 +1929,6 @@
 - name: X, the moonshot factory
   linkedin: https://www.linkedin.com/company/x/jobs/
 - name: xAI
-  ats: greenhouse
-  slug: xai
   tags:
   - ai-lab
 - name: Xiaomi

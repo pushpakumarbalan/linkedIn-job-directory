@@ -39,6 +39,4 @@ def parse(j: dict, slug: str) -> dict:
 
 def probe(slug: str):
     data = fetch_json(f"https://apply.workable.com/api/v1/widget/accounts/{slug}", retries=0) or {}
-    if "jobs" not in data:
-        return 0, None
-    return len(data["jobs"]), data.get("name")
+    return len(data.get("jobs") or []), data.get("name"), []

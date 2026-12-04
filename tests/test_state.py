@@ -58,3 +58,13 @@ def test_save_and_load_roundtrip(tmp_path):
     jobs, boards, _ = state.merge({}, {}, {"greenhouse:acme": ok(job(1))}, T0, {"greenhouse:acme"}, 30)
     state.save(tmp_path, jobs, boards)
     assert state.load(tmp_path) == (jobs, boards)
+
+
+def test_first_crawl_counts_jobs_the_ats_says_are_recent_as_new():
+    fresh = dict(job(1), posted_at="2026-12-01T06:00:00Z")   # 6h before T0
+    old = dict(job(2), posted_at="2026-11-01T06:00:00Z")
+    unknown = job(3)
+    jobs, _, s = state.merge({}, {}, {"greenhouse:acme": ok(fresh, old, unknown)}, T0, {"greenhouse:acme"}, 30)
+    assert s["new"] == ["greenhouse:acme:1"]
+    assert "backfill" not in jobs["greenhouse:acme:1"]
+    assert jobs["greenhouse:acme:2"]["backfill"] and jobs["greenhouse:acme:3"]["backfill"]

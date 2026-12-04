@@ -76,9 +76,12 @@ def merge(prev_jobs: dict, prev_boards: dict, results: dict, now: datetime,
                     job["backfill"] = True
             else:
                 job["first_seen"] = ts
-                if first_time:
+                posted = parse_time(job.get("posted_at"))
+                recent = posted is not None and timedelta(0) <= now - posted <= timedelta(hours=24)
+                if first_time and not recent:
                     # First crawl of a board: these jobs were already open, so
-                    # they must not show up as "new" in the README or feeds.
+                    # they must not show up as "new" in the README or feeds
+                    # (unless the ATS says they were posted in the last day).
                     job["backfill"] = True
                 else:
                     summary["new"].append(jid)

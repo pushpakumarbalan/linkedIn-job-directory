@@ -66,4 +66,4 @@ def probe(slug: str):
     api = f"https://{tenant}.{wd}.myworkdayjobs.com/wday/cxs/{tenant}/{site}/jobs"
     data = fetch_json(api, method="POST", retries=0,
                       body={"appliedFacets": {}, "limit": 1, "offset": 0, "searchText": ""}) or {}
-    return int(data.get("total") or 0), None
+    return int(data.get("total") or 0), None, []

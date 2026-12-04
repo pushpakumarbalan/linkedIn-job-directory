@@ -52,4 +52,4 @@ def probe(slug: str):
     name = None
     if data.get("content"):
         name = (data["content"][0].get("company") or {}).get("name")
-    return total, name
+    return total, name, []

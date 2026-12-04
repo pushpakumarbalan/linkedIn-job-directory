@@ -7,15 +7,12 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from .config import settings
+from .config import settings, user_agent
 from .sponsor import DOL_URL, build
-
-# dol.gov rejects some non-browser clients, so identify as a regular browser.
-_BROWSER_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
 
 
 def _download(url: str, dest: Path) -> bool:
-    req = urllib.request.Request(url, headers={"User-Agent": _BROWSER_UA})
+    req = urllib.request.Request(url, headers={"User-Agent": user_agent()})
     try:
         with urllib.request.urlopen(req, timeout=600) as r, open(dest, "wb") as f:
             while chunk := r.read(1 << 20):

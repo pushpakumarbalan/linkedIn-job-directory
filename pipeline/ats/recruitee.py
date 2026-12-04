@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from ..http import fetch_json
 from ..model import make_job
+from ..text import html_to_text
 
 NAME = "recruitee"
 DISCOVERABLE = True
@@ -38,6 +39,5 @@ def parse(o: dict, slug: str) -> dict:
 
 def probe(slug: str):
     data = fetch_json(f"https://{slug}.recruitee.com/api/offers/", retries=0) or {}
-    if "offers" not in data:
-        return 0, None
-    return len(data["offers"]), None
+    offers = data.get("offers") or []
+    return len(offers), None, [html_to_text(o.get("description")) for o in offers[:20]]

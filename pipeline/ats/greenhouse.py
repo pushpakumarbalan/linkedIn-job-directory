@@ -36,4 +36,4 @@ def parse(j: dict, slug: str) -> dict:
 def probe(slug: str):
     board = fetch_json(API.format(slug=slug), retries=0) or {}
     jobs = fetch_json(API.format(slug=slug) + "/jobs", retries=0) or {}
-    return len(jobs.get("jobs", [])), board.get("name")
+    return len(jobs.get("jobs", [])), board.get("name"), []

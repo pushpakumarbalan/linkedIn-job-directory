@@ -13,8 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -35,13 +35,31 @@ jobs:
     timeout-minutes: 10
     continue-on-error: true
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
       - run: python -m pipeline smoke --per-ats 3
+
+  discover-preview:
+    # On branches other than the default one: look for job boards for every
+    # company without one and print what was found. Read-only.
+    if: github.event_name == 'push' && github.ref_name != github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Probe boards (dry run)
+        run: |
+          python -m pipeline discover --dry-run --force --report /tmp/discover.md
+          cat /tmp/discover.md >> "$GITHUB_STEP_SUMMARY"
 
   preview:
     # On branches other than the default one (e.g. v2), crawl every board for
@@ -52,14 +70,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
       - run: python -m pipeline update --state /tmp/state
       - run: python -m pipeline build --state /tmp/state --out dist --readme
+      - name: Data-quality report
+        run: |
+          python -m pipeline report --state /tmp/state | tee /tmp/report.txt
+          { echo "## Data-quality report"; echo '```'; cat /tmp/report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: README section
+        run: sed -n '/JOBS:START/,/JOBS:END/p' README.md | head -40
       - name: Summary
         run: |
           {
@@ -73,7 +97,7 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
           cp README.md dist/site/README.preview.md
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: site-preview
           path: dist/site

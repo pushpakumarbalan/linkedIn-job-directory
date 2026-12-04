@@ -59,5 +59,5 @@ def probe(slug: str):
     host, s = _host(slug)
     data = fetch_json(f"https://{host}/v0/postings/{s}?mode=json&limit=100", retries=0)
     if not isinstance(data, list):
-        return 0, None
-    return len(data), None
+        return 0, None, []
+    return len(data), None, [p.get("descriptionPlain") or "" for p in data[:20]]

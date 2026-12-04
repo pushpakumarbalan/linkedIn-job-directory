@@ -3,7 +3,8 @@
     NAME                  the `ats` value used in data/companies.yaml
     fetch(slug)           -> list of normalized jobs (see pipeline.model.make_job)
     board_url(slug)       -> public careers-board URL for humans
-    probe(slug)           -> (job_count, board_name or None); raises FetchError(404) if absent
+    probe(slug)           -> (job_count, board_name or None, [sample description texts]);
+                             raises FetchError(404) when the board doesn't exist
     DISCOVERABLE          whether discovery may guess slugs for this ATS
 """
 

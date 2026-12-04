@@ -1,0 +1,38 @@
+from pipeline import discover
+from pipeline.http import FetchError
+
+
+def test_candidates():
+    assert discover.candidates({"name": "Cerebras Systems"}) == ["cerebrassystems", "cerebras-systems", "cerebras"]
+    c = discover.candidates({"name": "Mistral AI", "linkedin": "https://www.linkedin.com/company/mistralai/jobs/"})
+    assert c == ["mistralai", "mistral-ai", "mistral"]
+
+
+def test_names_match():
+    assert discover.names_match("Scale AI", "Scale AI, Inc.")
+    assert discover.names_match("Cerebras Systems", "Cerebras")
+    assert not discover.names_match("Box", "Box Elder County")
+
+
+def test_probe_needs_evidence(monkeypatch):
+    class FakeAts:
+        DISCOVERABLE = True
+
+        def __init__(self, result):
+            self.result = result
+
+        def probe(self, slug):
+            if slug not in self.result:
+                raise FetchError("404", 404)
+            return self.result[slug]
+
+    adapters = {
+        "greenhouse": FakeAts({"acme": (40, "Some Other Company", [])}),
+        "ashby": FakeAts({"acme": (12, None, ["Acme builds rockets.", "Join Acme!", "We are hiring"])}),
+        "lever": FakeAts({"acme": (90, None, ["Unrelated text"] * 5)}),
+        "workable": FakeAts({}), "smartrecruiters": FakeAts({}), "recruitee": FakeAts({}),
+    }
+    monkeypatch.setattr(discover.ats, "get", lambda name: adapters[name])
+    r = discover.probe_company({"name": "Acme"})
+    assert r["best"]["ats"] == "ashby" and r["best"]["jobs"] == 12
+    assert {h["ats"] for h in r["unverified"]} == {"greenhouse", "lever"}
