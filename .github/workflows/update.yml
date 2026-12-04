@@ -10,6 +10,19 @@ on:
   schedule:
     - cron: "7,37 * * * *"
   workflow_dispatch:
+  # Changes to companies, tagging rules, the site or the pipeline go live right
+  # away instead of at the next scheduled run.
+  push:
+    branches: [main]
+    paths:
+      - "data/companies.yaml"
+      - "data/taxonomy.yaml"
+      - "data/universities.yaml"
+      - "data/lca/**"
+      - "config.yml"
+      - "pipeline/**"
+      - "site/**"
+      - ".github/workflows/update.yml"
 
 permissions:
   contents: write
