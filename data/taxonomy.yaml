@@ -8,8 +8,9 @@
 #      sales role that mentions "vLLM" from being tagged as an inference job.
 #   3. The job's primary `role` is the matched family that comes first in this
 #      file, so put the most specific families first.
-#   4. `title_ai_lab` patterns count only at companies tagged `ai-lab` in
-#      data/companies.yaml.
+#   4. `title_ai_lab` patterns count only at companies tagged `ai-lab`, and
+#      `title_ai_company` patterns at companies with any ai-* tag, in
+#      data/companies.yaml. `exclude` patterns veto a family.
 #   5. A title must also contain an `engineering_cue` (engineer, scientist,
 #      developer...) to get any family, and a title matching `non_engineering`
 #      gets none unless it also matches `engineering_override`.
@@ -39,7 +40,7 @@ non_engineering:
 
 # Titles that stay engineering even when they match `non_engineering`,
 # e.g. "Software Engineer, Growth Marketing" or "ML Engineer, Sales Platform".
-engineering_override: '\b(software|machine learning|ml|ai|llm|research|data|infrastructure|platform|backend|back[- ]end|frontend|front[- ]end|full[- ]?stack|systems?|kernel|compiler|hardware|firmware|inference|deep learning|security|site reliability|mobile|ios|android)\s+(engineer|scientist|developer|researcher)\b'
+engineering_override: '\b(forward[- ]deployed|software|machine learning|ml|ai|llm|research|data|infrastructure|platform|backend|back[- ]end|frontend|front[- ]end|full[- ]?stack|systems?|kernel|compiler|hardware|firmware|inference|deep learning|security|site reliability|mobile|ios|android)\s+(engineer|scientist|developer|researcher)\b'
 
 families:
   - id: inference
@@ -80,6 +81,8 @@ families:
       - '\bkernel (engineer|developer)\b'
       - '\b(ml|ai|deep learning|graph) compiler\b'
       - '\bcompiler engineer\b'
+    exclude:
+      - '\b(linux|os|operating system|bios|firmware|ubuntu|windows)\b'
     keywords:
       - cuda
       - cutlass
@@ -137,11 +140,15 @@ families:
     ai: true
     engineering: true
     title:
-      - '\bresearch (scientist|engineer)\b'
-      - '\b(ai|ml) researcher\b'
-      - '\bresearch(er)?\b.*\b(ai|ml|llm|machine learning|deep learning|nlp|vision|alignment|safety|interpretability)\b'
+      - '\b(ai|ml|llm|machine learning|deep learning|nlp|computer vision|reinforcement learning|rl|generative|foundation models?|agents?)\b.*\bresearch(er)?\b'
+      - '\bresearch(er)?\b.*\b(ai|ml|llm|machine learning|deep learning|nlp|vision|alignment|safety|interpretability|reinforcement learning|rl|agents?|evals?|evaluations?|pre-?training|post-?training)\b'
       - '\b(alignment|interpretability|ai safety)\b'
       - '\bapplied scientist\b'
+    # Generic research titles count only at AI companies (any ai-* tag); a
+    # "Research Scientist" at a drug maker is not AI research.
+    title_ai_company:
+      - '\bresearch (scientist|engineer)\b'
+      - '\bresearcher\b'
     # Research roles outside AI (security, UX, market research) are not AI research.
     exclude:
       - '\b(security|threat|user|ux|market(ing)?|economic|legal|policy|survey)\b'
@@ -188,7 +195,7 @@ families:
     engineering: true
     title:
       - '\bsoftware\b'
-      - '\b(backend|back[- ]end|frontend|front[- ]end|full[- ]?stack|mobile|ios|android|web|platform|infrastructure|systems|distributed systems|security|site reliability|devops|cloud|firmware|embedded) (engineer|developer|architect)'
+      - '\b(backend|back[- ]end|frontend|front[- ]end|full[- ]?stack|mobile|ios|android|web|platform|infrastructure|systems|distributed systems|security|site reliability|devops|cloud|firmware|embedded|kernel|linux|operating systems?) (engineer|developer|architect)'
       - '\bsre\b'
       - '\bswe\b'
       - '\bdeveloper\b'
@@ -196,6 +203,7 @@ families:
       - '\bengineer(ing)? (i|ii|iii|iv|1|2|3|4)\b'
       - '\b(member of )?technical staff\b'
       - '\bforward[- ]deployed engineer\b'
+      - '\bengineering manager\b'
       - '\b(java|python|go|golang|rust|c\+\+|scala|kotlin|ruby|node(\.js)?|php|\.net|c#|elixir|typescript|javascript)\s+(engineer|developer)\b'
       - '\bnetwork(ing)? engineer\b'
 
@@ -204,9 +212,10 @@ levels:
   - id: intern
     title: ['\bintern(ship)?\b', '\bco-?op\b', '\bworking student\b', '\bplacement\b', '\bapprentice']
   - id: new-grad
+    unless: ['\bsenior\b', '\bsr\.?\b', '\bstaff\b', '\bprincipal\b', '\blead\b', '\bmanager\b']
     title: ['\bnew[- ]?grad', '\bgraduate\b', '\buniversity (grad|hire|recruiting)', '\bentry[- ]level\b', '\bearly[- ]career\b', '\bjunior\b', '\bjr\.?\b', '\bassociate (software|ml|data)', '\bengineer i\b', '\bengineer 1\b', '\b(20(2[6-9]))\b.*\b(grad|start)']
   - id: management
-    title: ['\b(engineering|research|technical|ml|ai|software|data science|data engineering|infrastructure|platform) manager\b', '(?<!product )(?<!program )(?<!project )\bmanager, (engineering|software|research|data|machine learning|ml|ai|infrastructure|platform|inference|security)\b', '\bhead of\b', '\bdirector\b', '\bvp\b', '\bvice president\b', '\bchief\b', '\bcto\b']
+    title: ['\b(engineering|engineer|research|technical|ml|ai|software|data science|data engineering|infrastructure|platform) manager\b', '(?<!product )(?<!program )(?<!project )\bmanager, (applied |technical )?(engineering|software|research|data|machine learning|ml|ai|infrastructure|platform|inference|security)\b', '\bhead of\b', '\bdirector\b', '\bvp\b', '\bvice president\b', '\bchief\b', '\bcto\b']
   - id: staff+
     title: ['(?<!technical )\bstaff\b', '\bprincipal\b', '\bdistinguished\b', '\bfellow\b', '\barchitect\b']
   - id: senior

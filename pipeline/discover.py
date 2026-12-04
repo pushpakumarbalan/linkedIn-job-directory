@@ -9,7 +9,9 @@ ATS. A board is accepted only with evidence that it belongs to this company:
     the sampled job descriptions (Lever, Ashby, Recruitee).
 
 Boards without that evidence are listed as "unverified" in the report and are
-never written. Accepted results go into data/companies.yaml through a pull
+never written. To stop a wrong match from being proposed again, add it to
+`rejected` for that company in data/discovery.json, e.g.
+    "Capital": {"rejected": ["lever:capital"]} Accepted results go into data/companies.yaml through a pull
 request, so a person still reviews every match.
 """
 
@@ -159,17 +161,24 @@ def run(limit: int | None = None, workers: int = 12, force: bool = False, names:
     taken = {(c["ats"], str(c["slug"])): c["name"] for c in companies() if c.get("ats")}
     for name, r in results.items():
         b = r["best"]
-        if b and taken.get((b["ats"], b["slug"]), name) != name:
+        if not b:
+            continue
+        if taken.get((b["ats"], b["slug"]), name) != name:
             b["evidence"] += f"; board already used by {taken[(b['ats'], b['slug'])]}"
-            r["unverified"].append(b)
-            r["best"] = None
+        elif f"{b['ats']}:{b['slug']}" in checked.get(name, {}).get("rejected", []):
+            b["evidence"] += "; rejected in an earlier review"
+        else:
+            continue
+        r["unverified"].append(b)
+        r["best"] = None
 
     hits = {n: r["best"] for n, r in results.items() if r["best"]}
     unverified = {n: r["unverified"] for n, r in results.items() if r["unverified"] and not r["best"]}
     if not dry_run:
         for name, r in results.items():
             b = r["best"]
-            checked[name] = {"checked": iso(now), "found": f"{b['ats']}:{b['slug']}" if b else None}
+            entry = checked.setdefault(name, {})
+            entry.update(checked=iso(now), found=f"{b['ats']}:{b['slug']}" if b else None)
         CHECKED_FILE.write_text(json.dumps(checked, indent=1, sort_keys=True) + "\n")
         if hits:
             apply_hits(hits)

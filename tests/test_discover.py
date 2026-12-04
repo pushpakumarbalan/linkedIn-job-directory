@@ -43,3 +43,17 @@ def test_mention_ratio_needs_a_proper_noun():
     assert discover.mention_ratio("d-Matrix", ["At d-Matrix we", "d Matrix builds", "other"]) == 2 / 3
     assert discover.mention_ratio("trivago", ["Join trivago"]) == 1.0
     assert discover.mention_ratio("Cohere Health", ["Cohere builds LLMs"]) == 0.0
+
+
+def test_rejected_boards_are_not_proposed_again(monkeypatch, tmp_path):
+    import json
+    checked = tmp_path / "discovery.json"
+    checked.write_text(json.dumps({"Acme": {"rejected": ["ashby:acme"]}}))
+    monkeypatch.setattr(discover, "CHECKED_FILE", checked)
+    monkeypatch.setattr(discover, "companies", lambda: [{"name": "Acme"}])
+    monkeypatch.setattr(discover, "probe_company", lambda c: {
+        "best": {"ats": "ashby", "slug": "acme", "jobs": 3, "board_name": None, "evidence": "named"},
+        "unverified": []})
+    result = discover.run(dry_run=True)
+    assert result["found"] == {}
+    assert "rejected in an earlier review" in result["unverified"]["Acme"][0]["evidence"]

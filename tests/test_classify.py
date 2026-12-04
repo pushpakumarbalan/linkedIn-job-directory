@@ -76,3 +76,20 @@ def test_real_titles(title, role):
 ])
 def test_management_level(title, level):
     assert classify(title)["level"] == level
+
+
+@pytest.mark.parametrize("title,tags,role,level", [
+    ("Senior Software Engineer I, Inference", [], "inference", "senior"),
+    ("(Senior/Junior AI Inference Reliability Engineer, Compute Infra", [], "inference", "senior"),
+    ("Junior Linux Kernel Engineer - Ubuntu", [], "swe", "new-grad"),
+    ("Principal Research Scientist I, Novel Therapeutics", [], "other", "staff+"),
+    ("Research Scientist, Map Scalability", ["ai-apps"], "research", "mid"),
+    ("Researcher, AI Evaluations", [], "research", "mid"),
+    ("Sr. Forward Deployed Engineer (FDE) - Communications, Media, Entertainment & Games", [], "swe", "senior"),
+    ("Engineering Manager", [], "swe", "management"),
+    ("Machine Learning Engineer Manager", [], "applied-ml", "management"),
+    ("Manager, Applied AI Engineering (SMB & Mid-Market)", [], "applied-ml", "management"),
+])
+def test_second_crawl_titles(title, tags, role, level):
+    r = classify(title, "", tags)
+    assert (r["role"], r["level"]) == (role, level)

@@ -539,6 +539,8 @@
   tags:
   - ai-lab
 - name: Cohere Health
+  ats: greenhouse
+  slug: coherehealth
   linkedin: https://www.linkedin.com/company/coherehealth/jobs/
 - name: Cohesity
   linkedin: https://www.linkedin.com/company/cohesity/jobs/

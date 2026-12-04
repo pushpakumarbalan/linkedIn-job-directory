@@ -224,7 +224,7 @@ def _table(rows, comp_by_name, limit) -> list[str]:
         if j["remote"] and "remote" not in loc.lower():
             loc += " (remote)"
         lca = comp.get("lca")
-        h1b = f"{lca['total']:,} LCAs" if lca else "—"
+        h1b = f"{lca['total']:,} LCA{'' if lca['total'] == 1 else 's'}" if lca else "—"
         posted = job_time(j).strftime("%b %d")
         lines.append(f"| **{_md(j['company'])}** | [{_md(j['title'])}]({j['url']}) | {_md(loc)} | "
                      f"{j['level']} | {h1b} | {posted} |")

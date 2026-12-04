@@ -1,0 +1,102 @@
+{
+ "Amplify": {
+  "rejected": [
+   "ashby:amplify"
+  ]
+ },
+ "Anomaly": {
+  "rejected": [
+   "lever:anomaly"
+  ]
+ },
+ "Branch": {
+  "rejected": [
+   "greenhouse:branch"
+  ]
+ },
+ "Bright": {
+  "rejected": [
+   "recruitee:bright"
+  ]
+ },
+ "Capital": {
+  "rejected": [
+   "lever:capital"
+  ]
+ },
+ "Capsule": {
+  "rejected": [
+   "ashby:capsule"
+  ]
+ },
+ "Cohere Health": {
+  "rejected": [
+   "ashby:cohere"
+  ]
+ },
+ "Essential AI": {
+  "rejected": [
+   "greenhouse:essential"
+  ]
+ },
+ "Galileo": {
+  "rejected": [
+   "greenhouse:galileo"
+  ]
+ },
+ "Magic": {
+  "rejected": [
+   "ashby:magic"
+  ]
+ },
+ "Motive": {
+  "rejected": [
+   "greenhouse:motive"
+  ]
+ },
+ "Oath": {
+  "rejected": [
+   "ashby:oath"
+  ]
+ },
+ "Pine Labs": {
+  "rejected": [
+   "greenhouse:pine"
+  ]
+ },
+ "Remote": {
+  "rejected": [
+   "greenhouse:remote"
+  ]
+ },
+ "Runway": {
+  "rejected": [
+   "ashby:runway"
+  ]
+ },
+ "Scalar": {
+  "rejected": [
+   "ashby:scalar"
+  ]
+ },
+ "Score": {
+  "rejected": [
+   "greenhouse:score"
+  ]
+ },
+ "Ultimate Software": {
+  "rejected": [
+   "greenhouse:ultimate"
+  ]
+ },
+ "Weave": {
+  "rejected": [
+   "ashby:weave"
+  ]
+ },
+ "X, the moonshot factory": {
+  "rejected": [
+   "smartrecruiters:x"
+  ]
+ }
+}

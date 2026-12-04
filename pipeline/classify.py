@@ -25,9 +25,10 @@ def _compiled():
             "id": f["id"], "label": f["label"], "ai": bool(f.get("ai")),
             "engineering": bool(f.get("engineering")),
             "title": _rx(f.get("title")), "title_ai_lab": _rx(f.get("title_ai_lab")),
+            "title_ai_company": _rx(f.get("title_ai_company")),
             "keywords": _rx(f.get("keywords")), "exclude": _rx(f.get("exclude")),
         })
-    levels = [(l["id"], _rx(l["title"])) for l in tax["levels"]]
+    levels = [(l["id"], _rx(l["title"]), _rx(l.get("unless"))) for l in tax["levels"]]
     skills = [(name, re.compile(rx, re.I)) for name, rx in (tax.get("skills") or {}).items()]
     rules = {
         "cue": re.compile(tax.get("engineering_cue") or ".", re.I),
@@ -58,11 +59,13 @@ def classify(title: str, description: str = "", company_tags: list[str] | None =
     title = title or ""
     description = description or ""
     is_ai_lab = "ai-lab" in (company_tags or [])
+    is_ai_company = any(t.startswith("ai-") for t in company_tags or [])
 
     by_title = []
     if is_engineering_title(title):
         for f in fams:
-            pats = f["title"] + (f["title_ai_lab"] if is_ai_lab else [])
+            pats = (f["title"] + (f["title_ai_lab"] if is_ai_lab else [])
+                    + (f["title_ai_company"] if is_ai_company else []))
             if any(p.search(title) for p in pats) and not any(p.search(title) for p in f["exclude"]):
                 by_title.append(f)
 
@@ -82,8 +85,8 @@ def classify(title: str, description: str = "", company_tags: list[str] | None =
     ai = any(f["ai"] for f in fams if f["id"] in tags)
 
     level = "mid"
-    for lid, pats in levels:
-        if any(p.search(title) for p in pats):
+    for lid, pats, unless in levels:
+        if any(p.search(title) for p in pats) and not any(p.search(title) for p in unless):
             level = lid
             break
 
