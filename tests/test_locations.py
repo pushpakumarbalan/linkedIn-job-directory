@@ -17,6 +17,11 @@ from pipeline.locations import parse
     (["Remote (EMEA)"], [], True),
     (["Singapore"], ["SG"], False),
     (["Zürich, Switzerland"], ["CH"], False),
+    (["Kuwait City, Kuwait"], ["KW"], False),
+    (["Washington DC"], ["US"], False),
+    (["US CA - Remote"], ["US"], True),
+    (["Australian Capital Territory"], ["AU"], False),
+    (["Remote, Global"], [], True),
 ])
 def test_parse(locs, countries, remote):
     assert parse(locs) == (countries, remote)

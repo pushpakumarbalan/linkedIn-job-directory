@@ -24,7 +24,7 @@
   const lastVisit = Number(store.get("ojd:lastVisit")) || 0;
   store.set("ojd:lastVisit", String(Math.floor(now)));
 
-  const state = { q: "", role: "", level: "", country: "", posted: "", sponsor: "", remote: false, salary: false, company: "" };
+  const state = { q: "", role: "", level: "", country: "", posted: "", sponsor: "", ctype: "", remote: false, salary: false, company: "" };
 
   function readUrl() {
     const p = new URLSearchParams(location.search);
@@ -70,6 +70,7 @@
   function matches(j) {
     const c = COMPANIES[j.c];
     if (state.company && c.name !== state.company) return false;
+    if (state.ctype && !(c.tags || []).includes(state.ctype)) return false;
     if (state.role === "ai") { if (!j.g.some((t) => AI_FAMILIES.has(t))) return false; }
     else if (state.role && !j.g.includes(state.role)) return false;
     if (state.level && j.v !== state.level) return false;
@@ -185,6 +186,7 @@
     $("f-level").value = state.level;
     $("f-posted").value = state.posted;
     $("f-sponsor").value = state.sponsor;
+    $("f-ctype").value = state.ctype;
     $("f-country").value = state.country;
     $("f-remote").checked = state.remote;
     $("f-salary").checked = state.salary;
@@ -258,13 +260,13 @@
       state.role = b.dataset.role;
       apply();
     });
-    for (const [id, key] of [["f-level", "level"], ["f-country", "country"], ["f-posted", "posted"], ["f-sponsor", "sponsor"]]) {
+    for (const [id, key] of [["f-level", "level"], ["f-country", "country"], ["f-posted", "posted"], ["f-sponsor", "sponsor"], ["f-ctype", "ctype"]]) {
       $(id).addEventListener("change", (e) => { state[key] = e.target.value; apply(); });
     }
     $("f-remote").addEventListener("change", (e) => { state.remote = e.target.checked; apply(); });
     $("f-salary").addEventListener("change", (e) => { state.salary = e.target.checked; apply(); });
     const reset = () => {
-      Object.assign(state, { q: "", role: "", level: "", country: "", posted: "", sponsor: "", remote: false, salary: false, company: "" });
+      Object.assign(state, { q: "", role: "", level: "", country: "", posted: "", sponsor: "", ctype: "", remote: false, salary: false, company: "" });
       syncControls();
       apply();
     };

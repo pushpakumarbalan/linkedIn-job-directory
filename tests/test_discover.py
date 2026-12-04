@@ -36,3 +36,10 @@ def test_probe_needs_evidence(monkeypatch):
     r = discover.probe_company({"name": "Acme"})
     assert r["best"]["ats"] == "ashby" and r["best"]["jobs"] == 12
     assert {h["ats"] for h in r["unverified"]} == {"greenhouse", "lever"}
+
+
+def test_mention_ratio_needs_a_proper_noun():
+    assert discover.mention_ratio("Bright", ["a bright future", "Bright is hiring"]) == 0.5
+    assert discover.mention_ratio("d-Matrix", ["At d-Matrix we", "d Matrix builds", "other"]) == 2 / 3
+    assert discover.mention_ratio("trivago", ["Join trivago"]) == 1.0
+    assert discover.mention_ratio("Cohere Health", ["Cohere builds LLMs"]) == 0.0

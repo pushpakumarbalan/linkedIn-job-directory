@@ -19,6 +19,7 @@ COUNTRIES = {
     "CN": ["china", "mainland china", "prc"], "HK": ["hong kong", "hong kong sar"], "TW": ["taiwan"], "JP": ["japan"],
     "KR": ["south korea", "korea", "republic of korea"], "SG": ["singapore"], "MY": ["malaysia"], "TH": ["thailand"],
     "VN": ["vietnam", "viet nam"], "PH": ["philippines"], "ID": ["indonesia"], "AU": ["australia"], "NZ": ["new zealand"],
+    "KW": ["kuwait"], "BH": ["bahrain"], "OM": ["oman"], "JO": ["jordan"],
     "MX": ["mexico", "méxico"], "BR": ["brazil", "brasil"], "AR": ["argentina"], "CL": ["chile"], "CO": ["colombia"],
     "PE": ["peru"], "UY": ["uruguay"], "CR": ["costa rica"], "PR": ["puerto rico"],
 }
@@ -34,11 +35,13 @@ US_STATES = {
     "SC": "south carolina", "SD": "south dakota", "TN": "tennessee", "TX": "texas", "UT": "utah", "VT": "vermont",
     "VA": "virginia", "WA": "washington", "WV": "west virginia", "WI": "wisconsin", "WY": "wyoming",
 }
+AU_STATES = ["new south wales", "victoria", "queensland", "western australia", "south australia",
+             "tasmania", "australian capital territory", "northern territory"]
 CA_PROVINCES = {"ON": "ontario", "QC": "quebec", "BC": "british columbia", "AB": "alberta", "MB": "manitoba",
                 "NS": "nova scotia", "SK": "saskatchewan", "NB": "new brunswick"}
 
 CITIES = {
-    "US": ["san francisco", "sf", "bay area", "sf bay area", "new york", "nyc", "new york city", "seattle", "los angeles",
+    "US": ["washington dc", "washington d.c.", "tysons", "reston", "mclean", "san francisco", "sf", "bay area", "sf bay area", "new york", "nyc", "new york city", "seattle", "los angeles",
            "palo alto", "mountain view", "menlo park", "sunnyvale", "san jose", "santa clara", "redwood city",
            "san mateo", "cupertino", "boston", "cambridge, ma", "austin", "chicago", "denver", "boulder", "atlanta",
            "washington, dc", "arlington", "pittsburgh", "san diego", "irvine", "miami", "philadelphia", "portland",
@@ -57,7 +60,8 @@ CITIES = {
     "SG": [], "JP": ["tokyo", "osaka", "kyoto"], "KR": ["seoul"], "CN": ["beijing", "shanghai", "shenzhen", "hangzhou"],
     "TW": ["taipei", "hsinchu"], "AU": ["sydney", "melbourne", "brisbane", "perth", "canberra"],
     "NZ": ["auckland", "wellington"], "BR": ["são paulo", "sao paulo", "rio de janeiro"], "MX": ["mexico city", "guadalajara"],
-    "AR": ["buenos aires"], "CO": ["bogota", "bogotá", "medellin", "medellín"],
+    "AR": ["buenos aires"], "KW": ["kuwait city"], "IS": ["reykjavik", "reykjavík"],
+    "SA": ["riyadh", "jeddah", "ksa"], "CO": ["bogota", "bogotá", "medellin", "medellín"],
 }
 
 _NAME_TO_CC: dict[str, str] = {}
@@ -71,6 +75,8 @@ for name in US_STATES.values():
     _NAME_TO_CC.setdefault(name, "US")
 for name in CA_PROVINCES.values():
     _NAME_TO_CC.setdefault(name, "CA")
+for name in AU_STATES:
+    _NAME_TO_CC.setdefault(name, "AU")
 
 _REMOTE = re.compile(r"(?i)\b(remote|anywhere|distributed|work from home|wfh)\b")
 _SPLIT = re.compile(r"\s*(?:;|\||/| or |\n|•)\s*")
@@ -100,6 +106,10 @@ def _country_of(part: str) -> str | None:
     low = p.lower()
     if low in _NAME_TO_CC:
         return _NAME_TO_CC[low]
+    # Workday-style "US CA Santa Clara" / "US, CA, Santa Clara" / "USA - Remote".
+    first_word = re.split(r"[\s,\-–]+", low, maxsplit=1)[0]
+    if first_word in ("us", "usa"):
+        return "US"
     pieces = [x.strip() for x in re.split(r"[,\-–]", p) if x.strip()]
     if not pieces:
         return None

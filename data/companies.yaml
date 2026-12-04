@@ -22,16 +22,24 @@
 - name: 23andMe
   linkedin: https://www.linkedin.com/company/23andme/jobs/
 - name: 2K
+  ats: greenhouse
+  slug: 2k
   linkedin: https://www.linkedin.com/company/2k-games/jobs/
 - name: 3M
   linkedin: https://www.linkedin.com/company/3m/jobs/
 - name: 6sense
+  ats: greenhouse
+  slug: 6sense
   linkedin: https://www.linkedin.com/company/6sense/jobs/
 - name: ABB
   linkedin: https://www.linkedin.com/company/abb/jobs/
 - name: AbbVie
+  ats: smartrecruiters
+  slug: abbvie
   linkedin: https://www.linkedin.com/company/abbvie/jobs/
 - name: Abridge
+  ats: ashby
+  slug: abridge
   tags:
   - ai-apps
 - name: Accelya
@@ -56,30 +64,40 @@
 - name: Affinity Global Inc.
   linkedin: https://www.linkedin.com/company/affinity-com/jobs/
 - name: Affirm
-  linkedin: https://www.linkedin.com/company/affirm/jobs/
   ats: greenhouse
   slug: affirm
+  linkedin: https://www.linkedin.com/company/affirm/jobs/
 - name: Agilent Technologies
   linkedin: https://www.linkedin.com/company/agilent-technologies/jobs/
 - name: Agoda
+  ats: greenhouse
+  slug: agoda
   linkedin: https://www.linkedin.com/company/agoda/jobs/
 - name: Airbnb
-  linkedin: https://www.linkedin.com/company/airbnb/jobs/
   ats: greenhouse
   slug: airbnb
+  linkedin: https://www.linkedin.com/company/airbnb/jobs/
 - name: Airbus
   linkedin: https://www.linkedin.com/company/airbusgroup/jobs/
 - name: Airtable
+  ats: greenhouse
+  slug: airtable
   linkedin: https://www.linkedin.com/company/airtable/jobs/
 - name: Akamai Technologies
   linkedin: https://www.linkedin.com/company/akamai-technologies/jobs/
 - name: Akuna Capital
+  ats: greenhouse
+  slug: akunacapital
   linkedin: https://www.linkedin.com/company/akuna-capital/jobs/
 - name: Algolia
+  ats: greenhouse
+  slug: algolia
   linkedin: https://www.linkedin.com/company/algolia/jobs/
 - name: Alibaba Group
   linkedin: https://www.linkedin.com/company/chinese-alibaba-group/jobs/
 - name: Allegro
+  ats: smartrecruiters
+  slug: allegro
   linkedin: https://www.linkedin.com/company/allegro-pl/jobs/
 - name: Allstate
   linkedin: https://www.linkedin.com/company/allstate/jobs/
@@ -100,12 +118,18 @@
 - name: Amplify
   linkedin: https://www.linkedin.com/company/amplifyinc/jobs/
 - name: Amplitude
+  ats: ashby
+  slug: amplitude
   linkedin: https://www.linkedin.com/company/amplitude-analytics/jobs/
 - name: Analog Devices
   linkedin: https://www.linkedin.com/company/analog-devices/jobs/
 - name: AND Digital
+  ats: workable
+  slug: and-digital
   linkedin: https://www.linkedin.com/company/and_digital/jobs/
 - name: Anduril Industries
+  ats: greenhouse
+  slug: andurilindustries
   linkedin: https://www.linkedin.com/company/andurilindustries/jobs/
 - name: Anomaly
   linkedin: https://www.linkedin.com/company/anomaly/jobs/
@@ -114,12 +138,14 @@
 - name: Anthem
   linkedin: https://www.linkedin.com/company/anthem-inc/jobs/
 - name: Anthropic
-  linkedin: https://www.linkedin.com/company/anthropicresearch/jobs/
   ats: greenhouse
   slug: anthropic
+  linkedin: https://www.linkedin.com/company/anthropicresearch/jobs/
   tags:
   - ai-lab
 - name: Anyscale
+  ats: ashby
+  slug: anyscale
   tags:
   - ai-infra
 - name: Aon
@@ -127,16 +153,21 @@
 - name: Apollo Global Management, Inc.
   linkedin: https://www.linkedin.com/company/apollo-global-management-inc/jobs/
 - name: Apollo.io
+  ats: ashby
+  slug: apollo
   linkedin: https://www.linkedin.com/company/apolloio/jobs/
 - name: AppDynamics
   linkedin: https://www.linkedin.com/company/appdynamics/jobs/
 - name: Appian Corporation
+  ats: greenhouse
+  slug: appian
   linkedin: https://www.linkedin.com/company/appian-corporation/jobs/
 - name: Applause
   linkedin: https://www.linkedin.com/company/applause/jobs/
 - name: Apple
-  lca_entities: [Apple Inc.]
   linkedin: https://www.linkedin.com/company/apple/jobs/
+  lca_entities:
+  - Apple Inc.
 - name: Applied Intuition
   tags:
   - ai-apps
@@ -147,14 +178,20 @@
 - name: Apptio
   linkedin: https://www.linkedin.com/company/apptio/jobs/
 - name: Arcadia
+  ats: lever
+  slug: arcadia
   linkedin: https://www.linkedin.com/company/arcadiahq/jobs/
 - name: Arcesium
   linkedin: https://www.linkedin.com/company/arcesium/jobs/
 - name: Argonne National Laboratory
   linkedin: https://www.linkedin.com/company/argonne-national-laboratory/jobs/
 - name: Arista Networks
+  ats: smartrecruiters
+  slug: aristanetworks
   linkedin: https://www.linkedin.com/company/arista-networks-inc/jobs/
 - name: Arize AI
+  ats: greenhouse
+  slug: arizeai
   tags:
   - ai-infra
 - name: ARM
@@ -162,14 +199,16 @@
 - name: ARM Holdings
   linkedin: https://www.linkedin.com/company/arm-holdings/jobs/
 - name: Asana
-  linkedin: https://www.linkedin.com/company/asana/jobs/
   ats: greenhouse
   slug: asana
+  linkedin: https://www.linkedin.com/company/asana/jobs/
 - name: Ascendion
   linkedin: https://www.linkedin.com/company/ascendion/jobs/
 - name: ASML
   linkedin: https://www.linkedin.com/company/asml/jobs/
 - name: AssemblyAI
+  ats: greenhouse
+  slug: assemblyai
   tags:
   - ai-apps
 - name: AstraZeneca
@@ -183,6 +222,8 @@
 - name: Atlassian
   linkedin: https://www.linkedin.com/company/atlassian/jobs/
 - name: Atob
+  ats: ashby
+  slug: atob
   linkedin: https://www.linkedin.com/company/atob-transportation-technology/jobs/
 - name: Audible
   linkedin: https://www.linkedin.com/company/audible/jobs/
@@ -206,6 +247,8 @@
   tags:
   - ai-chips
 - name: Babbel
+  ats: ashby
+  slug: babbel
   linkedin: https://www.linkedin.com/company/babbel-com/jobs/
 - name: BAE Systems
   linkedin: https://www.linkedin.com/company/bae-systems/jobs/
@@ -229,12 +272,18 @@
 - name: Baxter International Inc.
   linkedin: https://www.linkedin.com/company/baxter-healthcare/jobs/
 - name: Bazaarvoice
+  ats: lever
+  slug: bazaarvoice
   linkedin: https://www.linkedin.com/company/bazaarvoice/jobs/
 - name: BBC
+  ats: recruitee
+  slug: bbc
   linkedin: https://www.linkedin.com/company/bbc/jobs/
 - name: BD
   linkedin: https://www.linkedin.com/company/bd1/jobs/
 - name: Benchling
+  ats: ashby
+  slug: benchling
   linkedin: https://www.linkedin.com/company/benchling/jobs/
 - name: Bending Spoons
   linkedin: https://www.linkedin.com/company/bendingspoons/jobs/
@@ -247,14 +296,20 @@
 - name: BharatPe
   linkedin: https://www.linkedin.com/company/bharatpe/jobs/
 - name: BigCommerce
+  ats: smartrecruiters
+  slug: bigcommerce
   linkedin: https://www.linkedin.com/company/bigcommerce/jobs/
 - name: BILL
   linkedin: https://www.linkedin.com/company/bill/jobs/
 - name: BJSS
   linkedin: https://www.linkedin.com/company/bjss/jobs/
 - name: BlaBlaCar
+  ats: lever
+  slug: blablacar
   linkedin: https://www.linkedin.com/company/blablacar/jobs/
 - name: Black Forest Labs
+  ats: ashby
+  slug: black-forest-labs
   tags:
   - ai-lab
 - name: BlackRock
@@ -262,16 +317,22 @@
 - name: Blackstone
   linkedin: https://www.linkedin.com/company/blackstonegroup/jobs/
 - name: Blend
+  ats: greenhouse
+  slug: blend
   linkedin: https://www.linkedin.com/company/blendlabs/jobs/
 - name: Blinkit
   linkedin: https://www.linkedin.com/company/letsblinkit/jobs/
 - name: Blizzard Entertainment
   linkedin: https://www.linkedin.com/company/blizzard-entertainment/jobs/
 - name: Block
+  ats: greenhouse
+  slug: block
   linkedin: https://www.linkedin.com/company/block-/jobs/
 - name: Bloomberg
   linkedin: https://www.linkedin.com/company/bloomberg/jobs/
 - name: Bloomreach
+  ats: greenhouse
+  slug: bloomreach
   linkedin: https://www.linkedin.com/company/bloomreach/jobs/
 - name: Blue Origin
   linkedin: https://www.linkedin.com/company/blue-origin/jobs/
@@ -298,11 +359,13 @@
 - name: Branch
   linkedin: https://www.linkedin.com/company/branch-co/jobs/
 - name: Braze
+  ats: greenhouse
+  slug: braze
   linkedin: https://www.linkedin.com/company/braze/jobs/
 - name: Brex
-  linkedin: https://www.linkedin.com/company/brex/jobs/
   ats: greenhouse
   slug: brex
+  linkedin: https://www.linkedin.com/company/brex/jobs/
 - name: Bridgewater Associates
   linkedin: https://www.linkedin.com/company/bridgewater-associates/jobs/
 - name: Bright
@@ -318,18 +381,30 @@
 - name: Bumble
   linkedin: https://www.linkedin.com/company/bumble/jobs/
 - name: Bumble Inc.
+  ats: ashby
+  slug: bumbleinc
   linkedin: https://www.linkedin.com/company/bumbleinc/jobs/
 - name: Bytedance
+  ats: smartrecruiters
+  slug: bytedance
   linkedin: https://www.linkedin.com/company/bytedance/jobs/
 - name: Cadence Design Systems
   linkedin: https://www.linkedin.com/company/cadence-design-systems/jobs/
 - name: Calendly
+  ats: greenhouse
+  slug: calendly
   linkedin: https://www.linkedin.com/company/calendly/jobs/
 - name: Calm
+  ats: greenhouse
+  slug: calm
   linkedin: https://www.linkedin.com/company/calm/jobs/
 - name: Canonical
+  ats: greenhouse
+  slug: canonical
   linkedin: https://www.linkedin.com/company/canonical/jobs/
 - name: Canva
+  ats: smartrecruiters
+  slug: canva
   linkedin: https://www.linkedin.com/company/canva/jobs/
 - name: Capgemini
   linkedin: https://www.linkedin.com/company/capgemini/jobs/
@@ -344,30 +419,46 @@
 - name: Cars Commerce
   linkedin: https://www.linkedin.com/company/cars-commerce/jobs/
 - name: CARS24
+  ats: smartrecruiters
+  slug: cars24
   linkedin: https://www.linkedin.com/company/cars24/jobs/
 - name: Cartesia
+  ats: ashby
+  slug: cartesia
   tags:
   - ai-lab
 - name: Cashfree Payments
   linkedin: https://www.linkedin.com/company/cashfree/jobs/
 - name: CB Insights
+  ats: greenhouse
+  slug: cbinsights
   linkedin: https://www.linkedin.com/company/cb-insights/jobs/
 - name: Celonis
+  ats: greenhouse
+  slug: celonis
   linkedin: https://www.linkedin.com/company/celonis/jobs/
 - name: Cerebras Systems
+  ats: ashby
+  slug: cerebras
   tags:
   - ai-chips
 - name: Ceridian
   linkedin: https://www.linkedin.com/company/ceridian/jobs/
 - name: Cermati.com
+  ats: smartrecruiters
+  slug: cermaticom
   linkedin: https://www.linkedin.com/company/cermati/jobs/
 - name: CERN
+  ats: smartrecruiters
+  slug: cern
   linkedin: https://www.linkedin.com/company/cern/jobs/
 - name: Cerner Corporation
   linkedin: https://www.linkedin.com/company/cerner-corporation/jobs/
 - name: CGI
   linkedin: https://www.linkedin.com/company/cgi/jobs/
 - name: Character.AI
+  ats: ashby
+  slug: character
   tags:
   - ai-apps
 - name: Chargebee
@@ -379,6 +470,8 @@
 - name: Chewy
   linkedin: https://www.linkedin.com/company/chewy-com/jobs/
 - name: Chime
+  ats: greenhouse
+  slug: chime
   linkedin: https://www.linkedin.com/company/chime/jobs/
 - name: Chroma
   tags:
@@ -400,28 +493,38 @@
 - name: Clari
   linkedin: https://www.linkedin.com/company/clari/jobs/
 - name: Clever Inc.
+  ats: greenhouse
+  slug: clever
   linkedin: https://www.linkedin.com/company/clever-inc-/jobs/
 - name: ClickHouse
+  ats: ashby
+  slug: clickhouse
   linkedin: https://www.linkedin.com/company/clickhouseinc/jobs/
 - name: ClickUp
+  ats: ashby
+  slug: clickup
   linkedin: https://www.linkedin.com/company/clickup-app/jobs/
 - name: Cloudera
   linkedin: https://www.linkedin.com/company/cloudera/jobs/
 - name: Cloudflare
-  linkedin: https://www.linkedin.com/company/cloudflare/jobs/
   ats: greenhouse
   slug: cloudflare
+  linkedin: https://www.linkedin.com/company/cloudflare/jobs/
 - name: CNN
   linkedin: https://www.linkedin.com/company/cnn/jobs/
 - name: Coca-Cola Company
   linkedin: https://www.linkedin.com/company/the-coca-cola-company/jobs/
 - name: Cockroach Labs
+  ats: greenhouse
+  slug: cockroachlabs
   linkedin: https://www.linkedin.com/company/cockroach-labs/jobs/
 - name: Coda
   linkedin: https://www.linkedin.com/company/coda-platform/jobs/
 - name: Codecademy
   linkedin: https://www.linkedin.com/company/codecademy/jobs/
 - name: Cognism
+  ats: greenhouse
+  slug: cognism
   linkedin: https://www.linkedin.com/company/cognism/jobs/
 - name: Cognition
   ats: ashby
@@ -440,10 +543,12 @@
 - name: Cohesity
   linkedin: https://www.linkedin.com/company/cohesity/jobs/
 - name: Coinbase
-  linkedin: https://www.linkedin.com/company/coinbase/jobs/
   ats: greenhouse
   slug: coinbase
+  linkedin: https://www.linkedin.com/company/coinbase/jobs/
 - name: Cointracker
+  ats: ashby
+  slug: cointracker
   linkedin: https://www.linkedin.com/company/cointracker/jobs/
 - name: Comcast
   linkedin: https://www.linkedin.com/company/comcast/jobs/
@@ -455,6 +560,8 @@
   tags:
   - ai-apps
 - name: Continental
+  ats: smartrecruiters
+  slug: continental
   linkedin: https://www.linkedin.com/company/continental/jobs/
 - name: Convoy
   linkedin: https://www.linkedin.com/company/convoy-inc-/jobs/
@@ -468,14 +575,20 @@
 - name: Couchbase
   linkedin: https://www.linkedin.com/company/couchbase/jobs/
 - name: Coupang
+  ats: greenhouse
+  slug: coupang
   linkedin: https://www.linkedin.com/company/coupang/jobs/
 - name: Coursera
+  ats: greenhouse
+  slug: coursera
   linkedin: https://www.linkedin.com/company/coursera/jobs/
 - name: Cox Automotive Inc.
   linkedin: https://www.linkedin.com/company/cox-automotive-inc-/jobs/
 - name: Cox Enterprises
   linkedin: https://www.linkedin.com/company/cox-enterprises/jobs/
 - name: CRED
+  ats: lever
+  slug: cred
   linkedin: https://www.linkedin.com/company/credapp/jobs/
 - name: CRISIL Limited
   linkedin: https://www.linkedin.com/company/crisil/jobs/
@@ -486,6 +599,8 @@
 - name: Cruise
   linkedin: https://www.linkedin.com/company/cruise/jobs/
 - name: Crusoe
+  ats: ashby
+  slug: crusoe
   tags:
   - ai-infra
 - name: Crypto.com
@@ -495,6 +610,8 @@
 - name: Cyence
   linkedin: https://www.linkedin.com/company/cyence/jobs/
 - name: d-Matrix
+  ats: ashby
+  slug: d-matrix
   tags:
   - ai-chips
 - name: D. E. Shaw Group
@@ -504,15 +621,15 @@
 - name: Dassault Systèmes
   linkedin: https://www.linkedin.com/company/dassaultsystemes/jobs/
 - name: Databricks
-  linkedin: https://www.linkedin.com/company/databricks/jobs/
   ats: greenhouse
   slug: databricks
+  linkedin: https://www.linkedin.com/company/databricks/jobs/
   tags:
   - ai-infra
 - name: Datadog
-  linkedin: https://www.linkedin.com/company/datadog/jobs/
   ats: greenhouse
   slug: datadog
+  linkedin: https://www.linkedin.com/company/datadog/jobs/
 - name: Dataminr
   linkedin: https://www.linkedin.com/company/dataminr/jobs/
 - name: Decagon
@@ -523,9 +640,13 @@
 - name: Deel
   linkedin: https://www.linkedin.com/company/deel/jobs/
 - name: Deepgram
+  ats: ashby
+  slug: deepgram
   tags:
   - ai-apps
 - name: Deliveroo
+  ats: greenhouse
+  slug: deliveroo
   linkedin: https://www.linkedin.com/company/deliveroo/jobs/
 - name: Dell
   linkedin: https://www.linkedin.com/company/dell/jobs/
@@ -538,18 +659,24 @@
 - name: Deutsche Bank
   linkedin: https://www.linkedin.com/company/deutsche-bank/jobs/
 - name: Devsinc
+  ats: smartrecruiters
+  slug: devsinc
   linkedin: https://www.linkedin.com/company/developers-inc/jobs/
 - name: DHL
   linkedin: https://www.linkedin.com/company/dhl/jobs/
 - name: DigitalOcean
   linkedin: https://www.linkedin.com/company/digitalocean/jobs/
 - name: Discord
-  linkedin: https://www.linkedin.com/company/discord/jobs/
   ats: greenhouse
   slug: discord
+  linkedin: https://www.linkedin.com/company/discord/jobs/
 - name: Docker, Inc
+  ats: ashby
+  slug: docker
   linkedin: https://www.linkedin.com/company/docker/jobs/
 - name: Doctolib
+  ats: ashby
+  slug: doctolib
   linkedin: https://www.linkedin.com/company/doctolib/jobs/
 - name: DocuSign
   linkedin: https://www.linkedin.com/company/docusign/jobs/
@@ -560,25 +687,31 @@
 - name: DoubleVerify
   linkedin: https://www.linkedin.com/company/doubleverify/jobs/
 - name: Doximity
+  ats: greenhouse
+  slug: doximity
   linkedin: https://www.linkedin.com/company/doximity/jobs/
 - name: DP World
   linkedin: https://www.linkedin.com/company/dp-world/jobs/
 - name: Dropbox
-  linkedin: https://www.linkedin.com/company/dropbox/jobs/
   ats: greenhouse
   slug: dropbox
+  linkedin: https://www.linkedin.com/company/dropbox/jobs/
 - name: Druva
+  ats: greenhouse
+  slug: druva
   linkedin: https://www.linkedin.com/company/druva/jobs/
 - name: DTCC
   linkedin: https://www.linkedin.com/company/dtcc/jobs/
 - name: DuckDuckGo
+  ats: ashby
+  slug: duck-duck-go
   linkedin: https://www.linkedin.com/company/duck-duck-go/jobs/
 - name: Duo Security
   linkedin: https://www.linkedin.com/company/duosec/jobs/
 - name: Duolingo
-  linkedin: https://www.linkedin.com/company/duolingo/jobs/
   ats: greenhouse
   slug: duolingo
+  linkedin: https://www.linkedin.com/company/duolingo/jobs/
 - name: DXC Technology
   linkedin: https://www.linkedin.com/company/dxctechnology/jobs/
 - name: E*TRADE
@@ -591,12 +724,10 @@
   linkedin: https://www.linkedin.com/company/edx/jobs/
 - name: Eightfold
   linkedin: https://www.linkedin.com/company/eightfoldai/jobs/
-- name: ekion Corp
-  linkedin: https://www.linkedin.com/company/tekion/jobs/
 - name: Elastic
-  linkedin: https://www.linkedin.com/company/elastic-co/jobs/
   ats: greenhouse
   slug: elastic
+  linkedin: https://www.linkedin.com/company/elastic-co/jobs/
 - name: Electronic Arts (EA)
   linkedin: https://www.linkedin.com/company/electronic-arts/jobs/
 - name: Elevance Health
@@ -613,6 +744,8 @@
 - name: Endress+Hauser Group
   linkedin: https://www.linkedin.com/company/endress-hauser-group/jobs/
 - name: Envoy
+  ats: ashby
+  slug: envoy
   linkedin: https://www.linkedin.com/company/envoy/jobs/
 - name: EPAM Anywhere
   linkedin: https://www.linkedin.com/company/epam-anywhere/jobs/
@@ -621,19 +754,27 @@
 - name: Epic
   linkedin: https://www.linkedin.com/company/epic1979/jobs/
 - name: Epic Games
+  ats: greenhouse
+  slug: epicgames
   linkedin: https://www.linkedin.com/company/epic-games/jobs/
 - name: Epirus
+  ats: greenhouse
+  slug: epirus
   linkedin: https://www.linkedin.com/company/epirus/jobs/
 - name: Ericsson
   linkedin: https://www.linkedin.com/company/ericsson/jobs/
 - name: ESPN
   linkedin: https://www.linkedin.com/company/espn/jobs/
 - name: Esri
+  ats: greenhouse
+  slug: esri
   linkedin: https://www.linkedin.com/company/esri/jobs/
 - name: Essential AI
   tags:
   - ai-lab
 - name: Etched
+  ats: ashby
+  slug: etched
   tags:
   - ai-chips
 - name: Etech Global Services
@@ -645,6 +786,8 @@
 - name: Exponent
   linkedin: https://www.linkedin.com/company/exponent-jobs/jobs/
 - name: Extreme Networks
+  ats: lever
+  slug: extremenetworks
   linkedin: https://www.linkedin.com/company/extreme-networks/jobs/
 - name: EY
   linkedin: https://www.linkedin.com/company/ernstandyoung/jobs/
@@ -656,36 +799,52 @@
   tags:
   - ai-infra
 - name: Fanatics
+  ats: greenhouse
+  slug: fanaticsinc
   linkedin: https://www.linkedin.com/company/fanatics-inc-/jobs/
 - name: FanDuel
+  ats: greenhouse
+  slug: fanduel
   linkedin: https://www.linkedin.com/company/fanduel/jobs/
 - name: Federal Express Corporation (FedEx)
   linkedin: https://www.linkedin.com/company/federal-express-corporation/jobs/
 - name: FedEx
   linkedin: https://www.linkedin.com/company/fedex/jobs/
 - name: Feedzai
+  ats: greenhouse
+  slug: feedzai
   linkedin: https://www.linkedin.com/company/feedzai/jobs/
 - name: Fidelity Investments
   linkedin: https://www.linkedin.com/company/fidelity-investments/jobs/
 - name: Fifth Third Bank
   linkedin: https://www.linkedin.com/company/fifth-third-bank/jobs/
 - name: Figma
-  linkedin: https://www.linkedin.com/company/figma/jobs/
   ats: greenhouse
   slug: figma
+  linkedin: https://www.linkedin.com/company/figma/jobs/
 - name: Figure AI
+  ats: greenhouse
+  slug: figureai
   tags:
   - ai-apps
 - name: Fireworks AI
+  ats: ashby
+  slug: fireworks
   tags:
   - ai-infra
 - name: Fiverr
+  ats: smartrecruiters
+  slug: fiverr
   linkedin: https://www.linkedin.com/company/fiverr-com/jobs/
 - name: Flatiron Health
+  ats: greenhouse
+  slug: flatironhealth
   linkedin: https://www.linkedin.com/company/flatiron-health/jobs/
 - name: Flexera
   linkedin: https://www.linkedin.com/company/flexera/jobs/
 - name: Flexport
+  ats: greenhouse
+  slug: flexport
   linkedin: https://www.linkedin.com/company/flexport/jobs/
 - name: Flipkart
   linkedin: https://www.linkedin.com/company/flipkart/jobs/
@@ -706,6 +865,8 @@
 - name: Freightos
   linkedin: https://www.linkedin.com/company/freightos/jobs/
 - name: Freshworks
+  ats: smartrecruiters
+  slug: freshworks
   linkedin: https://www.linkedin.com/company/freshworks/jobs/
 - name: Friday Health Plans
   linkedin: https://www.linkedin.com/company/friday-health-plans/jobs/
@@ -721,6 +882,8 @@
 - name: Gameberry Labs
   linkedin: https://www.linkedin.com/company/gameberry-labs/jobs/
 - name: GameChanger
+  ats: ashby
+  slug: gamechanger
   linkedin: https://www.linkedin.com/company/gamechangermedia/jobs/
 - name: Garmin
   linkedin: https://www.linkedin.com/company/garmin/jobs/
@@ -739,9 +902,9 @@
 - name: GitHub
   linkedin: https://www.linkedin.com/company/github/jobs/
 - name: gitlab
-  linkedin: https://www.linkedin.com/company/gitlab-com/jobs/
   ats: greenhouse
   slug: gitlab
+  linkedin: https://www.linkedin.com/company/gitlab-com/jobs/
 - name: Gladly
   linkedin: https://www.linkedin.com/company/gladly-inc/jobs/
 - name: Glean
@@ -754,14 +917,20 @@
 - name: GlobalLogic
   linkedin: https://www.linkedin.com/company/globallogic/jobs/
 - name: GoDaddy
+  ats: greenhouse
+  slug: godaddy
   linkedin: https://www.linkedin.com/company/godaddy/jobs/
 - name: Gojek
   linkedin: https://www.linkedin.com/company/gojek/jobs/
 - name: Goldman Sachs
   linkedin: https://www.linkedin.com/company/goldman-sachs/jobs/
 - name: Gong
+  ats: greenhouse
+  slug: gongio
   linkedin: https://www.linkedin.com/company/gong-io/jobs/
 - name: GoodRx
+  ats: ashby
+  slug: goodrx
   linkedin: https://www.linkedin.com/company/goodrx/jobs/
 - name: Google
   linkedin: https://www.linkedin.com/company/google/jobs/
@@ -774,8 +943,12 @@
 - name: Gordian Software
   linkedin: https://www.linkedin.com/company/gordian-software/jobs/
 - name: Grab
+  ats: smartrecruiters
+  slug: grab
   linkedin: https://www.linkedin.com/company/grabapp/jobs/
 - name: Grafana Labs
+  ats: greenhouse
+  slug: grafanalabs
   linkedin: https://www.linkedin.com/company/grafana-labs/jobs/
 - name: Grammarly
   linkedin: https://www.linkedin.com/company/grammarly/jobs/
@@ -783,6 +956,8 @@
   tags:
   - ai-chips
 - name: Groww
+  ats: greenhouse
+  slug: groww
   linkedin: https://www.linkedin.com/company/groww.in/jobs/
 - name: Grubhub
   linkedin: https://www.linkedin.com/company/grubhub/jobs/
@@ -793,6 +968,8 @@
 - name: Guru
   linkedin: https://www.linkedin.com/company/getguru/jobs/
 - name: Gusto
+  ats: greenhouse
+  slug: gusto
   linkedin: https://www.linkedin.com/company/gusto/jobs/
 - name: H&M
   linkedin: https://www.linkedin.com/company/h&m/jobs/
@@ -815,6 +992,8 @@
   tags:
   - ai-apps
 - name: HelloFresh
+  ats: greenhouse
+  slug: hellofresh
   linkedin: https://www.linkedin.com/company/hellofresh/jobs/
 - name: HERE Technologies
   linkedin: https://www.linkedin.com/company/here/jobs/
@@ -825,6 +1004,8 @@
 - name: Hilton
   linkedin: https://www.linkedin.com/company/hilton/jobs/
 - name: Hinge Health
+  ats: ashby
+  slug: hinge-health
   linkedin: https://www.linkedin.com/company/hinge-health/jobs/
 - name: Hippocratic AI
   tags:
@@ -840,14 +1021,22 @@
 - name: Honeywell
   linkedin: https://www.linkedin.com/company/honeywell/jobs/
 - name: Hootsuite
+  ats: greenhouse
+  slug: hootsuite
   linkedin: https://www.linkedin.com/company/hootsuite/jobs/
 - name: Hopin
   linkedin: https://www.linkedin.com/company/hopin/jobs/
 - name: Hostinger
+  ats: ashby
+  slug: hostinger
   linkedin: https://www.linkedin.com/company/hostinger/jobs/
 - name: Houzz
+  ats: lever
+  slug: houzz
   linkedin: https://www.linkedin.com/company/houzz/jobs/
 - name: HP
+  ats: greenhouse
+  slug: hp
   linkedin: https://www.linkedin.com/company/hp/jobs/
 - name: HSBC
   linkedin: https://www.linkedin.com/company/hsbc/jobs/
@@ -856,15 +1045,17 @@
 - name: HubSpot
   linkedin: https://www.linkedin.com/company/hubspot/jobs/
 - name: Hudl
+  ats: greenhouse
+  slug: hudl
   linkedin: https://www.linkedin.com/company/hudl/jobs/
 - name: Hudson River Trading
   linkedin: https://www.linkedin.com/company/hudson-river-trading/jobs/
 - name: Huge
   linkedin: https://www.linkedin.com/company/huge/jobs/
 - name: Hugging Face
-  linkedin: https://www.linkedin.com/company/huggingface/jobs/
   ats: workable
   slug: huggingface
+  linkedin: https://www.linkedin.com/company/huggingface/jobs/
   tags:
   - ai-infra
 - name: Hulu
@@ -874,6 +1065,8 @@
 - name: Humana
   linkedin: https://www.linkedin.com/company/humana/jobs/
 - name: Hume AI
+  ats: ashby
+  slug: hume-ai
   tags:
   - ai-lab
 - name: IBM
@@ -891,11 +1084,15 @@
 - name: Illumina
   linkedin: https://www.linkedin.com/company/illumina/jobs/
 - name: Imbue
+  ats: greenhouse
+  slug: imbue
   tags:
   - ai-lab
 - name: IMC Trading
   linkedin: https://www.linkedin.com/company/imc-financial-markets/jobs/
 - name: Immutable
+  ats: lever
+  slug: immutable
   linkedin: https://www.linkedin.com/company/immutable/jobs/
 - name: Indeed
   linkedin: https://www.linkedin.com/company/indeed-com/jobs/
@@ -906,19 +1103,27 @@
 - name: Infinera
   linkedin: https://www.linkedin.com/company/infinera/jobs/
 - name: Inflection AI
+  ats: greenhouse
+  slug: inflectionai
   linkedin: https://www.linkedin.com/company/inflectionai/jobs/
+  tags:
+  - ai-lab
 - name: Infosys
   linkedin: https://www.linkedin.com/company/infosys/jobs/
 - name: ING
   linkedin: https://www.linkedin.com/company/ing/jobs/
 - name: Instacart
-  linkedin: https://www.linkedin.com/company/instacart/jobs/
   ats: greenhouse
   slug: instacart
+  linkedin: https://www.linkedin.com/company/instacart/jobs/
 - name: Intel Corporation
   linkedin: https://www.linkedin.com/company/intel-corporation/jobs/
 - name: Intercom
+  ats: greenhouse
+  slug: intercom
   linkedin: https://www.linkedin.com/company/intercom/jobs/
+  aliases:
+  - Fin
 - name: Internet Brands
   linkedin: https://www.linkedin.com/company/internet-brands/jobs/
 - name: Intuit
@@ -930,8 +1135,12 @@
 - name: IQVIA
   linkedin: https://www.linkedin.com/company/iqvia/jobs/
 - name: IXL Learning
+  ats: greenhouse
+  slug: ixllearning
   linkedin: https://www.linkedin.com/company/ixl-learning/jobs/
 - name: Jane Street
+  ats: greenhouse
+  slug: janestreet
   linkedin: https://www.linkedin.com/company/jane-street-global/jobs/
 - name: Jio
   linkedin: https://www.linkedin.com/company/reliance-jio-infocomm-limited/jobs/
@@ -942,8 +1151,12 @@
 - name: JP Morgan Chase
   linkedin: https://www.linkedin.com/company/jpmorganchase/jobs/
 - name: Jumia
+  ats: greenhouse
+  slug: jumia
   linkedin: https://www.linkedin.com/company/jumia/jobs/
 - name: Jump Trading Group
+  ats: greenhouse
+  slug: jumptrading
   linkedin: https://www.linkedin.com/company/jump-trading/jobs/
 - name: Juniper Networks
   linkedin: https://www.linkedin.com/company/juniper-networks/jobs/
@@ -952,6 +1165,8 @@
 - name: Just Eat Takeaway.com
   linkedin: https://www.linkedin.com/company/just-eat-takeaway-com/jobs/
 - name: Kayak
+  ats: ashby
+  slug: kayak
   linkedin: https://www.linkedin.com/company/kayak-com/jobs/
 - name: Keysight Technologies
   linkedin: https://www.linkedin.com/company/keysight-technologies/jobs/
@@ -962,18 +1177,26 @@
 - name: Klarna
   linkedin: https://www.linkedin.com/company/klarna/jobs/
 - name: Klaviyo
+  ats: greenhouse
+  slug: klaviyo
   linkedin: https://www.linkedin.com/company/klaviyo/jobs/
 - name: Kodiak
+  ats: greenhouse
+  slug: kodiak
   linkedin: https://www.linkedin.com/company/kodiakrobotics/jobs/
 - name: KPIT
   linkedin: https://www.linkedin.com/company/kpit/jobs/
 - name: KPMG
   linkedin: https://www.linkedin.com/company/kpmg/jobs/
 - name: L'Oréal
+  ats: smartrecruiters
+  slug: loral
   linkedin: https://www.linkedin.com/company/lor%C3%A9al/jobs/
 - name: L3Harris Technologies
   linkedin: https://www.linkedin.com/company/l3harris-technologies/jobs/
 - name: Labelbox
+  ats: greenhouse
+  slug: labelbox
   tags:
   - ai-data
 - name: Lam Research
@@ -984,6 +1207,8 @@
   tags:
   - ai-infra
 - name: LanceDB
+  ats: ashby
+  slug: lancedb
   tags:
   - ai-infra
 - name: LangChain
@@ -994,29 +1219,43 @@
 - name: Larsen & Toubro
   linkedin: https://www.linkedin.com/company/larsen-&-toubro-limited/jobs/
 - name: Lattice
+  ats: greenhouse
+  slug: lattice
   linkedin: https://www.linkedin.com/company/lattice-hq/jobs/
 - name: LaunchDarkly
+  ats: greenhouse
+  slug: launchdarkly
   linkedin: https://www.linkedin.com/company/launchdarkly/jobs/
 - name: Lawrence Livermore National Laboratory
   linkedin: https://www.linkedin.com/company/lawrence-livermore-national-laboratory/jobs/
 - name: Leidos
   linkedin: https://www.linkedin.com/company/leidos/jobs/
 - name: Lemonade
+  ats: ashby
+  slug: lemonade
   linkedin: https://www.linkedin.com/company/lemonade-inc-/jobs/
 - name: LendingClub
   linkedin: https://www.linkedin.com/company/lendingclub/jobs/
 - name: LendingTree
+  ats: greenhouse
+  slug: lendingtree
   linkedin: https://www.linkedin.com/company/lendingtree/jobs/
 - name: Lenovo
   linkedin: https://www.linkedin.com/company/lenovo/jobs/
 - name: LexisNexis
   linkedin: https://www.linkedin.com/company/lexisnexis/jobs/
 - name: LG Electronics
+  ats: greenhouse
+  slug: lgelectronics
   linkedin: https://www.linkedin.com/company/lg-electronics/jobs/
 - name: Lightmatter
+  ats: greenhouse
+  slug: lightmatter
   tags:
   - ai-chips
 - name: Lightning AI
+  ats: greenhouse
+  slug: lightningai
   tags:
   - ai-infra
 - name: Lime
@@ -1029,11 +1268,15 @@
 - name: Lionsgate
   linkedin: https://www.linkedin.com/company/lionsgate/jobs/
 - name: Liquid AI
+  ats: ashby
+  slug: liquid-ai
   tags:
   - ai-lab
 - name: LiveRamp
   linkedin: https://www.linkedin.com/company/liveramp/jobs/
 - name: LlamaIndex
+  ats: ashby
+  slug: llamaindex
   tags:
   - ai-infra
 - name: Lockheed Martin
@@ -1051,10 +1294,14 @@
 - name: LTIMindtree
   linkedin: https://www.linkedin.com/company/ltimindtree/jobs/
 - name: Lucid Motors
+  ats: greenhouse
+  slug: lucidmotors
   linkedin: https://www.linkedin.com/company/lucidmotors/jobs/
 - name: Lululemon
   linkedin: https://www.linkedin.com/company/lululemon-athletica/jobs/
 - name: Luma AI
+  ats: ashby
+  slug: lumaai
   tags:
   - ai-lab
 - name: Lumen Technologies
@@ -1062,10 +1309,12 @@
 - name: Luxoft
   linkedin: https://www.linkedin.com/company/luxoft/jobs/
 - name: Lyft
-  linkedin: https://www.linkedin.com/company/lyft/jobs/
   ats: greenhouse
   slug: lyft
+  linkedin: https://www.linkedin.com/company/lyft/jobs/
 - name: Lyra Health
+  ats: lever
+  slug: lyrahealth
   linkedin: https://www.linkedin.com/company/lyra-health/jobs/
 - name: Macquarie Group
   linkedin: https://www.linkedin.com/company/macquariegroup/jobs/
@@ -1083,8 +1332,12 @@
 - name: MasterClass
   linkedin: https://www.linkedin.com/company/masterclass/jobs/
 - name: Match Group
+  ats: lever
+  slug: matchgroup
   linkedin: https://www.linkedin.com/company/match-group/jobs/
 - name: MatX
+  ats: ashby
+  slug: matx
   tags:
   - ai-chips
 - name: McGraw Hill
@@ -1100,28 +1353,40 @@
 - name: MediaTek
   linkedin: https://www.linkedin.com/company/mediatek/jobs/
 - name: Medium
+  ats: greenhouse
+  slug: medium
   linkedin: https://www.linkedin.com/company/medium-com/jobs/
 - name: Medtronic
   linkedin: https://www.linkedin.com/company/medtronic/jobs/
 - name: Meesho
+  ats: lever
+  slug: meesho
   linkedin: https://www.linkedin.com/company/meesho/jobs/
 - name: Mendix
+  ats: lever
+  slug: mendix
   linkedin: https://www.linkedin.com/company/mendix/jobs/
 - name: Mercedes-Benz AG
   linkedin: https://www.linkedin.com/company/mercedes-benz_ag/jobs/
 - name: Merck
   linkedin: https://www.linkedin.com/company/merck/jobs/
 - name: Mercor
+  ats: ashby
+  slug: mercor
   tags:
   - ai-data
 - name: Meta (Facebook)
-  aliases: [Meta Platforms, Facebook]
   linkedin: https://www.linkedin.com/company/meta/jobs/
+  aliases:
+  - Meta Platforms
+  - Facebook
 - name: Michael Page
   linkedin: https://www.linkedin.com/company/michael-page/jobs/
 - name: Michelin
   linkedin: https://www.linkedin.com/company/michelin/jobs/
 - name: Microchip Technology Inc.
+  ats: smartrecruiters
+  slug: microchip
   linkedin: https://www.linkedin.com/company/microchip-technology/jobs/
 - name: Micron Technology
   linkedin: https://www.linkedin.com/company/micron-technology/jobs/
@@ -1132,8 +1397,12 @@
 - name: Millennium
   linkedin: https://www.linkedin.com/company/millennium-partners/jobs/
 - name: Mindtickle
+  ats: lever
+  slug: mindtickle
   linkedin: https://www.linkedin.com/company/mindtickle/jobs/
 - name: Miro
+  ats: ashby
+  slug: miro
   linkedin: https://www.linkedin.com/company/mirohq/jobs/
 - name: Mistral AI
   linkedin: https://www.linkedin.com/company/mistralai/jobs/
@@ -1142,6 +1411,8 @@
 - name: Mitsubishi Electric Research Laboratories
   linkedin: https://www.linkedin.com/company/merl/jobs/
 - name: Mixpanel
+  ats: greenhouse
+  slug: mixpanel
   linkedin: https://www.linkedin.com/company/mixpanel/jobs/
 - name: Mobikwik
   linkedin: https://www.linkedin.com/company/mobikwik/jobs/
@@ -1155,9 +1426,9 @@
 - name: Monday
   linkedin: https://www.linkedin.com/company/mondaydotcom/jobs/
 - name: MongoDB
-  linkedin: https://www.linkedin.com/company/mongodb/jobs/
   ats: greenhouse
   slug: mongodb
+  linkedin: https://www.linkedin.com/company/mongodb/jobs/
 - name: Monzo Bank
   linkedin: https://www.linkedin.com/company/monzo-bank/jobs/
 - name: Moody's Corporation
@@ -1169,6 +1440,8 @@
 - name: Motorola
   linkedin: https://www.linkedin.com/company/motorola/jobs/
 - name: Mozilla
+  ats: greenhouse
+  slug: mozilla
   linkedin: https://www.linkedin.com/company/mozilla-corporation/jobs/
 - name: Mphasis
   linkedin: https://www.linkedin.com/company/mphasis/jobs/
@@ -1184,6 +1457,12 @@
   linkedin: https://www.linkedin.com/company/nagarro/jobs/
 - name: Nationwide
   linkedin: https://www.linkedin.com/company/nationwide/jobs/
+- name: Navan
+  ats: greenhouse
+  slug: tripactions
+  linkedin: https://www.linkedin.com/company/tripactions/jobs/
+  aliases:
+  - TripActions
 - name: NBCUniversal
   linkedin: https://www.linkedin.com/company/nbcuniversal-inc-/jobs/
 - name: NCR Corporation
@@ -1199,12 +1478,20 @@
 - name: NetSuite
   linkedin: https://www.linkedin.com/company/netsuite/jobs/
 - name: Neuralink
+  ats: greenhouse
+  slug: neuralink
   linkedin: https://www.linkedin.com/company/neuralink/jobs/
 - name: New Relic
+  ats: greenhouse
+  slug: newrelic
   linkedin: https://www.linkedin.com/company/new-relic-inc-/jobs/
 - name: New York Times
+  ats: greenhouse
+  slug: thenewyorktimes
   linkedin: https://www.linkedin.com/company/the-new-york-times/jobs/
 - name: Nextdoor
+  ats: greenhouse
+  slug: nextdoor
   linkedin: https://www.linkedin.com/company/nextdoor/jobs/
 - name: NI (National Instruments)
   linkedin: https://www.linkedin.com/company/national-instruments/jobs/
@@ -1217,13 +1504,19 @@
 - name: Nikola Corporation
   linkedin: https://www.linkedin.com/company/nikola-motor-company/jobs/
 - name: Nintendo
+  ats: greenhouse
+  slug: nintendo
   linkedin: https://www.linkedin.com/company/nintendo/jobs/
 - name: Nokia
   linkedin: https://www.linkedin.com/company/nokia/jobs/
 - name: Nomic AI
+  ats: ashby
+  slug: nomic
   tags:
   - ai-infra
 - name: Nord Security
+  ats: ashby
+  slug: nord-security
   linkedin: https://www.linkedin.com/company/nordsecurity/jobs/
 - name: Nordic Semiconductor
   linkedin: https://www.linkedin.com/company/nordic-semiconductor/jobs/
@@ -1232,9 +1525,9 @@
 - name: Northrop Grumman
   linkedin: https://www.linkedin.com/company/northrop-grumman-corporation/jobs/
 - name: Notion
-  linkedin: https://www.linkedin.com/company/notionlabs/jobs/
   ats: ashby
   slug: notion
+  linkedin: https://www.linkedin.com/company/notionlabs/jobs/
 - name: Novartis
   linkedin: https://www.linkedin.com/company/novartis/jobs/
 - name: Novo Nordisk
@@ -1242,9 +1535,15 @@
 - name: NTT DATA
   linkedin: https://www.linkedin.com/company/nttdata/jobs/
 - name: Nubank
+  ats: ashby
+  slug: nubank
   linkedin: https://www.linkedin.com/company/nubank/jobs/
 - name: Nuro
+  ats: greenhouse
+  slug: nuro
   linkedin: https://www.linkedin.com/company/nuro/jobs/
+  tags:
+  - ai-apps
 - name: Nutanix
   linkedin: https://www.linkedin.com/company/nutanix/jobs/
 - name: NVIDIA
@@ -1255,24 +1554,36 @@
 - name: NXP Semiconductors
   linkedin: https://www.linkedin.com/company/nxp-semiconductors/jobs/
 - name: Oak Ridge National Laboratory
+  ats: smartrecruiters
+  slug: oakridgenationallaboratory
   linkedin: https://www.linkedin.com/company/oak-ridge-national-laboratory/jobs/
 - name: Oak Street Health
   linkedin: https://www.linkedin.com/company/oak-street-health/jobs/
 - name: Oath
   linkedin: https://www.linkedin.com/company/oath/jobs/
 - name: Observe.AI
+  ats: greenhouse
+  slug: observeai
   linkedin: https://www.linkedin.com/company/observeai/jobs/
+  tags:
+  - ai-apps
 - name: Oculus
   linkedin: https://www.linkedin.com/company/oculus/jobs/
 - name: Okta
+  ats: greenhouse
+  slug: okta
   linkedin: https://www.linkedin.com/company/okta-inc-/jobs/
 - name: OKX
+  ats: greenhouse
+  slug: okx
   linkedin: https://www.linkedin.com/company/okxofficial/jobs/
 - name: Ola
   linkedin: https://www.linkedin.com/company/olacabs-com/jobs/
 - name: Ola Electric
   linkedin: https://www.linkedin.com/company/olaelectric/jobs/
 - name: Ollama
+  ats: ashby
+  slug: ollama
   tags:
   - ai-infra
 - name: OLX
@@ -1285,13 +1596,19 @@
 - name: Opendoor
   linkedin: https://www.linkedin.com/company/opendoor/jobs/
 - name: OpenRouter
+  ats: ashby
+  slug: openrouter
   tags:
   - ai-infra
 - name: Opentable
+  ats: greenhouse
+  slug: opentable
   linkedin: https://www.linkedin.com/company/opentable/jobs/
 - name: Opentext
   linkedin: https://www.linkedin.com/company/opentext/jobs/
 - name: Oportun
+  ats: greenhouse
+  slug: oportun
   linkedin: https://www.linkedin.com/company/oportun/jobs/
 - name: Optiver
   linkedin: https://www.linkedin.com/company/optiver/jobs/
@@ -1300,15 +1617,18 @@
 - name: Oracle
   linkedin: https://www.linkedin.com/company/oracle/jobs/
 - name: Outreach
+  ats: lever
+  slug: outreach
   linkedin: https://www.linkedin.com/company/outreach-saas/jobs/
 - name: Outschool
+  ats: ashby
+  slug: outschool
   linkedin: https://www.linkedin.com/company/outschool/jobs/
 - name: Pacific Northwest National Laboratory
   linkedin: https://www.linkedin.com/company/pacific-northwest-national-laboratory/jobs/
-- name: Palantir
+- name: Palantir Technologies
   ats: lever
   slug: palantir
-- name: Palantir Technologies
   linkedin: https://www.linkedin.com/company/palantir-technologies/jobs/
 - name: Palo Alto Networks
   linkedin: https://www.linkedin.com/company/palo-alto-networks/jobs/
@@ -1325,6 +1645,8 @@
 - name: PayPal
   linkedin: https://www.linkedin.com/company/paypal/jobs/
 - name: Paytm
+  ats: lever
+  slug: paytm
   linkedin: https://www.linkedin.com/company/paytm/jobs/
 - name: PayU
   linkedin: https://www.linkedin.com/company/payu/jobs/
@@ -1333,16 +1655,26 @@
 - name: Pegasystems
   linkedin: https://www.linkedin.com/company/pegasystems/jobs/
 - name: Peloton
+  ats: greenhouse
+  slug: peloton
   linkedin: https://www.linkedin.com/company/peloton/jobs/
 - name: Pendo
+  ats: greenhouse
+  slug: pendo
   linkedin: https://www.linkedin.com/company/pendo-io/jobs/
 - name: PepsiCo
   linkedin: https://www.linkedin.com/company/pepsico/jobs/
 - name: Perplexity
+  ats: ashby
+  slug: perplexity
   linkedin: https://www.linkedin.com/company/perplexity-ai/jobs/
+  tags:
+  - ai-apps
 - name: Persistent Systems
   linkedin: https://www.linkedin.com/company/persistent-systems/jobs/
 - name: Persona
+  ats: ashby
+  slug: persona
   linkedin: https://www.linkedin.com/company/persona-technologies/jobs/
 - name: Petco
   linkedin: https://www.linkedin.com/company/petco-animal-supplies-inc-/jobs/
@@ -1355,11 +1687,17 @@
 - name: Photon
   linkedin: https://www.linkedin.com/company/photon-interactive/jobs/
 - name: Physical Intelligence
+  ats: ashby
+  slug: physicalintelligence
   tags:
   - ai-lab
 - name: Pied Piper
+  ats: greenhouse
+  slug: piedpiper
   linkedin: https://www.linkedin.com/company/pied-piper/jobs/
 - name: Pika
+  ats: ashby
+  slug: pika
   tags:
   - ai-apps
 - name: PIMCO
@@ -1367,16 +1705,26 @@
 - name: Pine Labs
   linkedin: https://www.linkedin.com/company/pinelabs/jobs/
 - name: Pinecone
+  ats: ashby
+  slug: pinecone
   linkedin: https://www.linkedin.com/company/pinecone-io/jobs/
+  tags:
+  - ai-infra
 - name: Pinterest
-  linkedin: https://www.linkedin.com/company/pinterest/jobs/
   ats: greenhouse
   slug: pinterest
+  linkedin: https://www.linkedin.com/company/pinterest/jobs/
 - name: Plaid
+  ats: ashby
+  slug: plaid
   linkedin: https://www.linkedin.com/company/plaid-/jobs/
 - name: Point72
+  ats: greenhouse
+  slug: point72
   linkedin: https://www.linkedin.com/company/point72-asset-management-l-p-/jobs/
 - name: Poolside
+  ats: ashby
+  slug: poolside
   tags:
   - ai-lab
 - name: Postman
@@ -1395,9 +1743,15 @@
 - name: Publicis Sapient
   linkedin: https://www.linkedin.com/company/publicissapient/jobs/
 - name: PubMatic
+  ats: greenhouse
+  slug: pubmatic
   linkedin: https://www.linkedin.com/company/pubmatic/jobs/
 - name: Pure Storage
+  ats: greenhouse
+  slug: purestorage
   linkedin: https://www.linkedin.com/company/pure-storage/jobs/
+  aliases:
+  - Everpure
 - name: PwC
   linkedin: https://www.linkedin.com/company/pwc/jobs/
 - name: Qdrant
@@ -1406,12 +1760,18 @@
 - name: Qualcomm
   linkedin: https://www.linkedin.com/company/qualcomm/jobs/
 - name: Qualtrics
+  ats: greenhouse
+  slug: qualtrics
   linkedin: https://www.linkedin.com/company/qualtrics/jobs/
 - name: Quora
+  ats: ashby
+  slug: quora
   linkedin: https://www.linkedin.com/company/quora/jobs/
 - name: Rackspace Technology
   linkedin: https://www.linkedin.com/company/rackspace/jobs/
 - name: Rain AI
+  ats: ashby
+  slug: rain
   tags:
   - ai-chips
 - name: Rakuten
@@ -1419,9 +1779,9 @@
 - name: Rally Health
   linkedin: https://www.linkedin.com/company/rally-health/jobs/
 - name: Ramp
-  linkedin: https://www.linkedin.com/company/ramp/jobs/
   ats: ashby
   slug: ramp
+  linkedin: https://www.linkedin.com/company/ramp/jobs/
 - name: Rappi
   linkedin: https://www.linkedin.com/company/rappi/jobs/
 - name: Raymond James
@@ -1435,26 +1795,38 @@
 - name: REA Group
   linkedin: https://www.linkedin.com/company/rea-group/jobs/
 - name: RealSelf
+  ats: lever
+  slug: realself
   linkedin: https://www.linkedin.com/company/realself/jobs/
 - name: Red Hat
   linkedin: https://www.linkedin.com/company/red-hat/jobs/
 - name: Redbubble
+  ats: smartrecruiters
+  slug: redbubble
   linkedin: https://www.linkedin.com/company/redbubble/jobs/
 - name: Reddit
-  linkedin: https://www.linkedin.com/company/reddit/jobs/
   ats: greenhouse
   slug: reddit
+  linkedin: https://www.linkedin.com/company/reddit/jobs/
 - name: Redfin
   linkedin: https://www.linkedin.com/company/redfin/jobs/
 - name: Redis
+  ats: ashby
+  slug: redis
   linkedin: https://www.linkedin.com/company/redisinc/jobs/
 - name: Reflection AI
+  ats: ashby
+  slug: reflectionai
   tags:
   - ai-lab
 - name: Reka AI
+  ats: ashby
+  slug: reka
   tags:
   - ai-lab
 - name: Relativity Space
+  ats: greenhouse
+  slug: relativity
   linkedin: https://www.linkedin.com/company/relativity/jobs/
 - name: Reliance Retail
   linkedin: https://www.linkedin.com/company/reliance-retail/jobs/
@@ -1475,8 +1847,12 @@
 - name: Revolut
   linkedin: https://www.linkedin.com/company/revolut/jobs/
 - name: Riot Games
+  ats: greenhouse
+  slug: riotgames
   linkedin: https://www.linkedin.com/company/riot-games/jobs/
 - name: Ripple
+  ats: greenhouse
+  slug: ripple
   linkedin: https://www.linkedin.com/company/ripple-labs/jobs/
 - name: Rippling
   linkedin: https://www.linkedin.com/company/rippling/jobs/
@@ -1488,14 +1864,16 @@
 - name: Robert Half
   linkedin: https://www.linkedin.com/company/robert-half-international/jobs/
 - name: Robinhood
-  linkedin: https://www.linkedin.com/company/robinhood/jobs/
   ats: greenhouse
   slug: robinhood
+  linkedin: https://www.linkedin.com/company/robinhood/jobs/
 - name: Roblox
-  linkedin: https://www.linkedin.com/company/roblox/jobs/
   ats: greenhouse
   slug: roblox
+  linkedin: https://www.linkedin.com/company/roblox/jobs/
 - name: Rockstar games
+  ats: greenhouse
+  slug: rockstargames
   linkedin: https://www.linkedin.com/company/rockstar-games/jobs/
 - name: Rockwell Automation
   linkedin: https://www.linkedin.com/company/rockwell-automation/jobs/
@@ -1504,10 +1882,14 @@
 - name: Rokt
   linkedin: https://www.linkedin.com/company/rokt/jobs/
 - name: Rover
+  ats: lever
+  slug: rover
   linkedin: https://www.linkedin.com/company/rover/jobs/
 - name: RTX
   linkedin: https://www.linkedin.com/company/rtx/jobs/
 - name: Rubrik
+  ats: greenhouse
+  slug: rubrik
   linkedin: https://www.linkedin.com/company/rubrik-inc/jobs/
 - name: Runway
   tags:
@@ -1524,17 +1906,23 @@
 - name: Salesforce Marketing Cloud
   linkedin: https://www.linkedin.com/company/salesforce-marketing-cloud/jobs/
 - name: Salesloft
+  ats: greenhouse
+  slug: salesloft
   linkedin: https://www.linkedin.com/company/salesloft/jobs/
 - name: SambaNova Systems
+  ats: greenhouse
+  slug: sambanovasystems
   tags:
   - ai-chips
 - name: Samsara
-  linkedin: https://www.linkedin.com/company/samsara/jobs/
   ats: greenhouse
   slug: samsara
+  linkedin: https://www.linkedin.com/company/samsara/jobs/
 - name: Samsung
   linkedin: https://www.linkedin.com/company/samsung-electronics/jobs/
 - name: Samsung NEXT
+  ats: greenhouse
+  slug: samsungnext
   linkedin: https://www.linkedin.com/company/samsung-next/jobs/
 - name: Sandia National Laboratories
   linkedin: https://www.linkedin.com/company/sandia-national-laboratories/jobs/
@@ -1545,9 +1933,9 @@
 - name: Scalar
   linkedin: https://www.linkedin.com/company/scalar-decisions/jobs/
 - name: Scale AI
-  linkedin: https://www.linkedin.com/company/scale-ai/jobs/
   ats: greenhouse
   slug: scaleai
+  linkedin: https://www.linkedin.com/company/scale-ai/jobs/
   tags:
   - ai-data
 - name: Schlumberger
@@ -1557,25 +1945,35 @@
 - name: Score
   linkedin: https://www.linkedin.com/company/thescore/jobs/
 - name: Scribe
+  ats: ashby
+  slug: scribe
   linkedin: https://www.linkedin.com/company/scribe-7/jobs/
 - name: Seagate Technology
   linkedin: https://www.linkedin.com/company/seagate-technology/jobs/
 - name: SentinelOne
   linkedin: https://www.linkedin.com/company/sentinelone/jobs/
 - name: Sentry
+  ats: ashby
+  slug: sentry
   linkedin: https://www.linkedin.com/company/getsentry/jobs/
 - name: Sephora
   linkedin: https://www.linkedin.com/company/sephora/jobs/
 - name: Service Now
   linkedin: https://www.linkedin.com/company/servicenow/jobs/
 - name: ServiceTitan
+  ats: smartrecruiters
+  slug: servicetitan
   linkedin: https://www.linkedin.com/company/servicetitan/jobs/
 - name: ShareChat
   linkedin: https://www.linkedin.com/company/sharechat/jobs/
 - name: Shazam
   linkedin: https://www.linkedin.com/company/shazam-entertainment-limited/jobs/
 - name: Shield AI
+  ats: ashby
+  slug: shield
   linkedin: https://www.linkedin.com/company/shield-ai/jobs/
+  tags:
+  - ai-apps
 - name: Shopee
   linkedin: https://www.linkedin.com/company/shopee/jobs/
 - name: Shopify
@@ -1599,6 +1997,8 @@
 - name: Silicon Valley Bank
   linkedin: https://www.linkedin.com/company/silicon-valley-bank/jobs/
 - name: SingleStore
+  ats: greenhouse
+  slug: singlestore
   linkedin: https://www.linkedin.com/company/singlestore/jobs/
 - name: SiriusXM
   linkedin: https://www.linkedin.com/company/siriusxm/jobs/
@@ -1606,9 +2006,15 @@
   tags:
   - ai-lab
 - name: Skillsoft
+  ats: greenhouse
+  slug: skillsoft
   linkedin: https://www.linkedin.com/company/skillsoft/jobs/
 - name: Skydio
+  ats: ashby
+  slug: skydio
   linkedin: https://www.linkedin.com/company/skydio/jobs/
+  tags:
+  - ai-apps
 - name: Skyscanner
   linkedin: https://www.linkedin.com/company/skyscanner/jobs/
 - name: Slack
@@ -1620,12 +2026,20 @@
 - name: Snap
   linkedin: https://www.linkedin.com/company/snap-inc/jobs/
 - name: Snorkel AI
+  ats: greenhouse
+  slug: snorkelai
   linkedin: https://www.linkedin.com/company/snorkel-ai/jobs/
+  tags:
+  - ai-data
 - name: Snowflake
+  ats: ashby
+  slug: snowflake
   linkedin: https://www.linkedin.com/company/snowflake-computing/jobs/
   tags:
   - ai-infra
 - name: SoFi
+  ats: greenhouse
+  slug: sofi
   linkedin: https://www.linkedin.com/company/sofi/jobs/
 - name: Sony
   linkedin: https://www.linkedin.com/company/sony/jobs/
@@ -1638,23 +2052,35 @@
 - name: SoundHound
   linkedin: https://www.linkedin.com/company/soundhound-inc-/jobs/
 - name: SpaceX
+  ats: greenhouse
+  slug: spacex
   linkedin: https://www.linkedin.com/company/spacex/jobs/
 - name: Splunk
   linkedin: https://www.linkedin.com/company/splunk/jobs/
 - name: Spotify
+  ats: lever
+  slug: spotify
   linkedin: https://www.linkedin.com/company/spotify/jobs/
 - name: Spring Health
   linkedin: https://www.linkedin.com/company/spring-health/jobs/
 - name: Square
   linkedin: https://www.linkedin.com/company/square/jobs/
 - name: Squarepoint Capital
+  ats: greenhouse
+  slug: squarepointcapital
   linkedin: https://www.linkedin.com/company/squarepoint-capital/jobs/
 - name: Squarespace
+  ats: greenhouse
+  slug: squarespace
   linkedin: https://www.linkedin.com/company/squarespace/jobs/
 - name: SS&C Technologies
   linkedin: https://www.linkedin.com/company/ss-c-technologies/jobs/
 - name: Stability AI
+  ats: greenhouse
+  slug: stabilityai
   linkedin: https://www.linkedin.com/company/stability-ai/jobs/
+  tags:
+  - ai-lab
 - name: State Farm
   linkedin: https://www.linkedin.com/company/state_farm/jobs/
 - name: State Street
@@ -1664,16 +2090,22 @@
 - name: STMicroelectronics
   linkedin: https://www.linkedin.com/company/stmicroelectronics/jobs/
 - name: Strava
+  ats: ashby
+  slug: strava
   linkedin: https://www.linkedin.com/company/strava-inc./jobs/
 - name: Stripe
-  linkedin: https://www.linkedin.com/company/stripe/jobs/
   ats: greenhouse
   slug: stripe
+  linkedin: https://www.linkedin.com/company/stripe/jobs/
 - name: Stryker
   linkedin: https://www.linkedin.com/company/stryker/jobs/
 - name: Sumo Logic
+  ats: greenhouse
+  slug: sumologic
   linkedin: https://www.linkedin.com/company/sumo-logic/jobs/
 - name: Suno
+  ats: ashby
+  slug: suno
   tags:
   - ai-apps
 - name: Sunrun
@@ -1682,17 +2114,25 @@
   ats: ashby
   slug: supabase
 - name: Supercell
+  ats: ashby
+  slug: supercell
   linkedin: https://www.linkedin.com/company/supercell/jobs/
 - name: Surge AI
+  ats: ashby
+  slug: surge-ai
   tags:
   - ai-data
 - name: SurveyMonkey
+  ats: ashby
+  slug: surveymonkey
   linkedin: https://www.linkedin.com/company/surveymonkey/jobs/
 - name: Surveysparrow
   linkedin: https://www.linkedin.com/company/surveysparrow/jobs/
 - name: Susquehanna International Group, LLP (SIG)
   linkedin: https://www.linkedin.com/company/susquehanna-international-group-llp-sig/jobs/
 - name: Swiggy
+  ats: smartrecruiters
+  slug: swiggy
   linkedin: https://www.linkedin.com/company/swiggy/jobs/
 - name: Symantec
   linkedin: https://www.linkedin.com/company/symantec/jobs/
@@ -1705,6 +2145,8 @@
 - name: Target
   linkedin: https://www.linkedin.com/company/target/jobs/
 - name: Taskrabbit
+  ats: greenhouse
+  slug: taskrabbit
   linkedin: https://www.linkedin.com/company/taskrabbit/jobs/
 - name: Tata Consultancy Services
   linkedin: https://www.linkedin.com/company/tata-consultancy-services/jobs/
@@ -1712,15 +2154,23 @@
   linkedin: https://www.linkedin.com/company/teads/jobs/
 - name: Tech Mahindra
   linkedin: https://www.linkedin.com/company/tech-mahindra/jobs/
+- name: Tekion
+  ats: ashby
+  slug: tekion
+  linkedin: https://www.linkedin.com/company/tekion/jobs/
 - name: TEKsystems
   linkedin: https://linkedin.com/company/teksystems/jobs/
 - name: Teladoc Health
+  ats: smartrecruiters
+  slug: teladochealth
   linkedin: https://www.linkedin.com/company/teladoc-health/jobs/
 - name: Teleperformance
   linkedin: https://www.linkedin.com/company/teleperformance/jobs/
 - name: Tencent
   linkedin: https://www.linkedin.com/company/tencentglobal/jobs/
 - name: Tenstorrent
+  ats: greenhouse
+  slug: tenstorrent
   tags:
   - ai-chips
 - name: Tesco
@@ -1734,6 +2184,8 @@
 - name: Thermo Fisher Scientific
   linkedin: https://www.linkedin.com/company/thermo-fisher-scientific/jobs/
 - name: Thinking Machines Lab
+  ats: ashby
+  slug: thinkingmachines
   tags:
   - ai-lab
 - name: Thomson Reuters
@@ -1741,8 +2193,12 @@
 - name: ThoughtSpot
   linkedin: https://www.linkedin.com/company/thoughtspot/jobs/
 - name: Thoughtworks
+  ats: ashby
+  slug: thoughtworks
   linkedin: https://www.linkedin.com/company/thoughtworks/jobs/
 - name: Thumbtack
+  ats: ashby
+  slug: thumbtack
   linkedin: https://www.linkedin.com/company/thumbtack-inc./jobs/
 - name: Tiger Analytics
   linkedin: https://www.linkedin.com/company/tiger-analytics/jobs/
@@ -1751,6 +2207,8 @@
 - name: Tinder
   linkedin: https://www.linkedin.com/company/tinder-incorporated/jobs/
 - name: Toast
+  ats: greenhouse
+  slug: toast
   linkedin: https://www.linkedin.com/company/toast/jobs/
 - name: Together AI
   ats: greenhouse
@@ -1760,14 +2218,22 @@
 - name: TomTom
   linkedin: https://www.linkedin.com/company/tomtom/jobs/
 - name: Tonal
+  ats: ashby
+  slug: tonal
   linkedin: https://www.linkedin.com/company/tonal-/jobs/
 - name: Toptal
+  ats: lever
+  slug: toptal
   linkedin: https://www.linkedin.com/company/toptal/jobs/
 - name: Tower Research Capital
+  ats: greenhouse
+  slug: towerresearchcapital
   linkedin: https://www.linkedin.com/company/tower-research-capital/jobs/
 - name: Toyota
   linkedin: https://www.linkedin.com/company/toyota/jobs/
 - name: Trade Desk
+  ats: greenhouse
+  slug: thetradedesk
   linkedin: https://www.linkedin.com/company/the-trade-desk/jobs/
 - name: TradingView
   linkedin: https://www.linkedin.com/company/tradingview/jobs/
@@ -1777,21 +2243,25 @@
   linkedin: https://www.linkedin.com/company/traveloka/jobs/
 - name: TravelPerk
   linkedin: https://www.linkedin.com/company/travelperk/jobs/
-- name: TripActions
-  linkedin: https://www.linkedin.com/company/tripactions/jobs/
 - name: TripAdvisor
+  ats: greenhouse
+  slug: tripadvisor
   linkedin: https://www.linkedin.com/company/tripadvisor/jobs/
 - name: trivago
+  ats: greenhouse
+  slug: trivago
   linkedin: https://www.linkedin.com/company/trivagonv/jobs/
 - name: TrueCar, Inc.
   linkedin: https://www.linkedin.com/company/truecar-inc-/jobs/
 - name: TSMC
   linkedin: https://www.linkedin.com/company/tsmc/jobs/
 - name: Twilio
-  linkedin: https://www.linkedin.com/company/twilio/jobs/
   ats: greenhouse
   slug: twilio
+  linkedin: https://www.linkedin.com/company/twilio/jobs/
 - name: Twitch
+  ats: greenhouse
+  slug: twitch
   linkedin: https://www.linkedin.com/company/twitch-tv/jobs/
 - name: Twitter
   linkedin: https://www.linkedin.com/company/twitter/jobs/
@@ -1800,11 +2270,17 @@
 - name: U.S. Bank
   linkedin: https://www.linkedin.com/company/us-bank/jobs/
 - name: Uber
+  ats: smartrecruiters
+  slug: uber
   linkedin: https://www.linkedin.com/company/uber-com/jobs/
 - name: Ubisoft
   linkedin: https://www.linkedin.com/company/ubisoft/jobs/
 - name: UiPath
+  ats: ashby
+  slug: uipath
   linkedin: https://www.linkedin.com/company/uipath/jobs/
+  tags:
+  - ai-apps
 - name: Ulta Beauty
   linkedin: https://www.linkedin.com/company/ulta/jobs/
 - name: Ultimate Software
@@ -1819,17 +2295,25 @@
 - name: UPS
   linkedin: https://www.linkedin.com/company/ups/jobs/
 - name: Upstox
+  ats: smartrecruiters
+  slug: upstox
   linkedin: https://www.linkedin.com/company/upstox/jobs/
 - name: Upwork
+  ats: greenhouse
+  slug: upwork
   linkedin: https://www.linkedin.com/company/upwork/jobs/
 - name: USAA
   linkedin: https://www.linkedin.com/company/usaa/jobs/
 - name: Vanguard
   linkedin: https://www.linkedin.com/company/vanguard/jobs/
 - name: Vapi
+  ats: ashby
+  slug: vapi
   tags:
   - ai-apps
 - name: Veeva Systems
+  ats: lever
+  slug: veeva
   linkedin: https://www.linkedin.com/company/veeva-systems/jobs/
 - name: Vena Solutions
   linkedin: https://www.linkedin.com/company/vena-solutions/jobs/
@@ -1841,6 +2325,8 @@
 - name: Verizon
   linkedin: https://www.linkedin.com/company/verizon/jobs/
 - name: Verkada
+  ats: greenhouse
+  slug: verkada
   linkedin: https://www.linkedin.com/company/verkada/jobs/
 - name: Viasat
   linkedin: https://www.linkedin.com/company/viasat-inc/jobs/
@@ -1855,6 +2341,8 @@
 - name: Vivino
   linkedin: https://www.linkedin.com/company/vivino/jobs/
 - name: Vivint
+  ats: smartrecruiters
+  slug: vivint
   linkedin: https://www.linkedin.com/company/vivint/jobs/
 - name: VMware
   linkedin: https://www.linkedin.com/company/vmware/jobs/
@@ -1875,21 +2363,29 @@
 - name: Warner Bros. Discovery
   linkedin: https://www.linkedin.com/company/warner-bros-discovery/jobs/
 - name: Wayfair
+  ats: smartrecruiters
+  slug: wayfair
   linkedin: https://www.linkedin.com/company/wayfair/jobs/
 - name: Waymo
-  linkedin: https://www.linkedin.com/company/waymo/jobs/
   ats: greenhouse
   slug: waymo
+  linkedin: https://www.linkedin.com/company/waymo/jobs/
   tags:
   - ai-apps
 - name: Wealthfront
+  ats: lever
+  slug: wealthfront
   linkedin: https://www.linkedin.com/company/wealthfront/jobs/
 - name: Weave
   linkedin: https://www.linkedin.com/company/getweave/jobs/
 - name: Weaviate
+  ats: ashby
+  slug: weaviate
   tags:
   - ai-infra
 - name: Webflow
+  ats: ashby
+  slug: webflow
   linkedin: https://www.linkedin.com/company/webflow-inc-/jobs/
 - name: Weights & Biases
   tags:
@@ -1897,12 +2393,18 @@
 - name: Wells Fargo
   linkedin: https://www.linkedin.com/company/wellsfargo/jobs/
 - name: Western Digital
+  ats: smartrecruiters
+  slug: westerndigital
   linkedin: https://www.linkedin.com/company/western-digital/jobs/
 - name: WeWork
+  ats: smartrecruiters
+  slug: wework
   linkedin: https://www.linkedin.com/company/wework/jobs/
 - name: WEX
   linkedin: https://www.linkedin.com/company/wexinc/jobs/
 - name: Whatfix
+  ats: smartrecruiters
+  slug: whatfix
   linkedin: https://www.linkedin.com/company/whatfix/jobs/
 - name: Whatnot
   linkedin: https://www.linkedin.com/company/whatnot-inc/jobs/
@@ -1911,6 +2413,8 @@
 - name: Wipro
   linkedin: https://www.linkedin.com/company/wipro/jobs/
 - name: Wise
+  ats: smartrecruiters
+  slug: wise
   linkedin: https://www.linkedin.com/company/wiseaccount/jobs/
 - name: Wish
   linkedin: https://www.linkedin.com/company/wish/jobs/
@@ -1919,11 +2423,15 @@
 - name: Workday
   linkedin: https://www.linkedin.com/company/workday/jobs/
 - name: World Labs
+  ats: ashby
+  slug: worldlabs
   tags:
   - ai-lab
 - name: Worldwide Express
   linkedin: https://www.linkedin.com/company/worldwide-express/jobs/
 - name: Writer
+  ats: ashby
+  slug: writer
   tags:
   - ai-apps
 - name: X, the moonshot factory
@@ -1932,6 +2440,8 @@
   tags:
   - ai-lab
 - name: Xiaomi
+  ats: smartrecruiters
+  slug: xiaomi
   linkedin: https://www.linkedin.com/company/xiaomi/jobs/
 - name: Xilinx
   linkedin: https://www.linkedin.com/company/xilinx/jobs/
@@ -1940,6 +2450,8 @@
 - name: XPENG
   linkedin: https://www.linkedin.com/company/xiaopeng-motors/jobs/
 - name: Y Combinator
+  ats: ashby
+  slug: ycombinator
   linkedin: https://www.linkedin.com/company/y-combinator/jobs/
 - name: Yahoo
   linkedin: https://www.linkedin.com/company/yahoo/jobs/
@@ -1948,26 +2460,40 @@
 - name: Yelp
   linkedin: https://www.linkedin.com/company/yelp/jobs/
 - name: Yext
+  ats: greenhouse
+  slug: yext
   linkedin: https://www.linkedin.com/company/yext/jobs/
 - name: Zalando
   linkedin: https://www.linkedin.com/company/zalando/jobs/
 - name: Zapier
+  ats: ashby
+  slug: zapier
   linkedin: https://www.linkedin.com/company/zapier/jobs/
 - name: Zappos
   linkedin: https://www.linkedin.com/company/zappos/jobs/
 - name: Zendesk
   linkedin: https://www.linkedin.com/company/zendesk/jobs/
 - name: Zenefits
+  ats: smartrecruiters
+  slug: zenefits
   linkedin: https://www.linkedin.com/company/zenefits/jobs/
 - name: Zenoti
+  ats: greenhouse
+  slug: zenoti
   linkedin: https://www.linkedin.com/company/zenoti/jobs/
 - name: Zensar Technologies
   linkedin: https://www.linkedin.com/company/zensar/jobs/
 - name: Zeta
+  ats: lever
+  slug: zeta
   linkedin: https://www.linkedin.com/company/zetasuite/jobs/
 - name: Zeta Global
+  ats: greenhouse
+  slug: zetaglobal
   linkedin: https://www.linkedin.com/company/zeta-global/jobs/
 - name: Zilliz
+  ats: ashby
+  slug: zilliz
   tags:
   - ai-infra
 - name: Zillow
@@ -1983,12 +2509,20 @@
 - name: Zoom
   linkedin: https://www.linkedin.com/company/zoom-video-communications/jobs/
 - name: ZoomInfo
+  ats: greenhouse
+  slug: zoominfo
   linkedin: https://www.linkedin.com/company/zoominfo/jobs/
 - name: Zoox
+  ats: lever
+  slug: zoox
   linkedin: https://www.linkedin.com/company/zoox-inc/jobs/
+  tags:
+  - ai-apps
 - name: ZS
   linkedin: https://www.linkedin.com/company/zs-associates/jobs/
 - name: Zscaler
+  ats: greenhouse
+  slug: zscaler
   linkedin: https://www.linkedin.com/company/zscaler/jobs/
 - name: Zynga
   linkedin: https://www.linkedin.com/company/zynga/jobs/

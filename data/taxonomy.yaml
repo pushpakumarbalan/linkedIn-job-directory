@@ -10,8 +10,36 @@
 #      file, so put the most specific families first.
 #   4. `title_ai_lab` patterns count only at companies tagged `ai-lab` in
 #      data/companies.yaml.
+#   5. A title must also contain an `engineering_cue` (engineer, scientist,
+#      developer...) to get any family, and a title matching `non_engineering`
+#      gets none unless it also matches `engineering_override`.
+#   6. Description keywords add a family only when at least
+#      `min_description_keywords` different keywords of that family match.
 #
 # Change a rule? Add a case to tests/test_classify.py so the change is checked.
+
+min_description_keywords: 2
+
+engineering_cue: '\b(engineer(ing)?|developer|scientist|researcher|research|architect|programmer|designer|technical staff|swe|sre|devops|mlops|llmops|intern(ship)?|phd|resident|co-?op)\b'
+
+non_engineering:
+  - '\baccount (executive|manager|director|lead)\b'
+  - '\b(sales|business development|bdr|sdr|go[- ]to[- ]market|gtm)\b'
+  - '\b(recruit(er|ing|ment)|talent|sourcer|people partner|hr|human resources)\b'
+  - '\b(marketing|communications|public relations|content|copywriter|editor|community|events?)\b'
+  - '\b(counsel|attorney|lawyer|legal|paralegal|compliance|privacy|grc)\b'
+  - '\b(accountant|accounting|finance|financial|tax|treasury|payroll|procurement|audit(or)?|controller)\b'
+  - '\b(product|program|project|portfolio) manager\b'
+  - '\b(product|ux|ui|visual|brand|graphic|interaction|motion) design(er)?\b'
+  - '\b(customer success|customer support|support specialist|technical support|it support|helpdesk)\b'
+  - '\b(executive assistant|chief of staff|office manager|workplace|facilities|real estate|zoning)\b'
+  - '\b(policy|economist|strategic (account|projects?|partnerships?|sourcing|finance))\b'
+  - '\bpartner(ship)?s?\b'
+  - '\bsolutions? (architect|consultant|engineer)\b'
+
+# Titles that stay engineering even when they match `non_engineering`,
+# e.g. "Software Engineer, Growth Marketing" or "ML Engineer, Sales Platform".
+engineering_override: '\b(software|machine learning|ml|ai|llm|research|data|infrastructure|platform|backend|back[- ]end|frontend|front[- ]end|full[- ]?stack|systems?|kernel|compiler|hardware|firmware|inference|deep learning|security|site reliability|mobile|ios|android)\s+(engineer|scientist|developer|researcher)\b'
 
 families:
   - id: inference
@@ -114,6 +142,9 @@ families:
       - '\bresearch(er)?\b.*\b(ai|ml|llm|machine learning|deep learning|nlp|vision|alignment|safety|interpretability)\b'
       - '\b(alignment|interpretability|ai safety)\b'
       - '\bapplied scientist\b'
+    # Research roles outside AI (security, UX, market research) are not AI research.
+    exclude:
+      - '\b(security|threat|user|ux|market(ing)?|economic|legal|policy|survey)\b'
     # Patterns that only count at companies tagged ai-lab (where "Member of
     # Technical Staff" usually means a research/engineering role on models).
     title_ai_lab:
@@ -149,8 +180,7 @@ families:
     ai: false
     engineering: true
     title:
-      - '\b(asic|fpga|rtl|soc|silicon|chip|physical design|verification|dft|analog|mixed[- ]signal|hardware)\b.*\b(engineer|architect|designer|lead)\b'
-      - '\b(design|verification) engineer\b'
+      - '\b(asic|fpga|rtl|soc|silicon|chip|physical design|verification|dft|analog|mixed[- ]signal|hardware|pcb|electrical|mechanical|optical|photonics|thermal)\b.*\b(engineer|architect|designer|lead)\b'
 
   - id: swe
     label: Software Engineering
@@ -166,7 +196,8 @@ families:
       - '\bengineer(ing)? (i|ii|iii|iv|1|2|3|4)\b'
       - '\b(member of )?technical staff\b'
       - '\bforward[- ]deployed engineer\b'
-      - '\bsolutions? engineer\b'
+      - '\b(java|python|go|golang|rust|c\+\+|scala|kotlin|ruby|node(\.js)?|php|\.net|c#|elixir|typescript|javascript)\s+(engineer|developer)\b'
+      - '\bnetwork(ing)? engineer\b'
 
 levels:
   # Checked in this order; the first match wins. Default: mid.
@@ -175,7 +206,7 @@ levels:
   - id: new-grad
     title: ['\bnew[- ]?grad', '\bgraduate\b', '\buniversity (grad|hire|recruiting)', '\bentry[- ]level\b', '\bearly[- ]career\b', '\bjunior\b', '\bjr\.?\b', '\bassociate (software|ml|data)', '\bengineer i\b', '\bengineer 1\b', '\b(20(2[6-9]))\b.*\b(grad|start)']
   - id: management
-    title: ['\b(engineering|research|technical|ml|ai|software) manager\b', '\bmanager,', '\bhead of\b', '\bdirector\b', '\bvp\b', '\bvice president\b', '\bchief\b', '\bcto\b']
+    title: ['\b(engineering|research|technical|ml|ai|software|data science|data engineering|infrastructure|platform) manager\b', '(?<!product )(?<!program )(?<!project )\bmanager, (engineering|software|research|data|machine learning|ml|ai|infrastructure|platform|inference|security)\b', '\bhead of\b', '\bdirector\b', '\bvp\b', '\bvice president\b', '\bchief\b', '\bcto\b']
   - id: staff+
     title: ['(?<!technical )\bstaff\b', '\bprincipal\b', '\bdistinguished\b', '\bfellow\b', '\barchitect\b']
   - id: senior

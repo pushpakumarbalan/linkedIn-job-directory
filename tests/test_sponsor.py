@@ -68,3 +68,25 @@ def test_build_from_xlsx(tmp_path):
         data = json.load(f)
     assert data["SCALE AI"]["fy"] == {"2026": 2}
     assert data["SCALE AI"]["w"] == 204000  # median of 200,000 and 100*2080
+
+
+def test_find_links_reads_dol_page(monkeypatch):
+    from pipeline import lca_cli
+
+    page = ('<a href="/media/LCA_Disclosure_Data_FY2026_Q4.xlsx">FY26 Q4</a>'
+            '<a href="https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2025_Q1.xlsx">x</a>')
+
+    class Resp:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def read(self):
+            return page.encode()
+
+    monkeypatch.setattr(lca_cli, "_get", lambda url, timeout=600: Resp())
+    links = lca_cli.find_links()
+    assert links[(2026, 4)] == "https://www.dol.gov/media/LCA_Disclosure_Data_FY2026_Q4.xlsx"
+    assert links[(2025, 1)].endswith("/pdfs/LCA_Disclosure_Data_FY2025_Q1.xlsx")

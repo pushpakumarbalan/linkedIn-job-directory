@@ -36,7 +36,7 @@ ORDER = ["greenhouse", "ashby", "lever", "workable", "smartrecruiters", "recruit
 _NOISE = {"inc", "llc", "ltd", "corp", "corporation", "company", "co", "the", "plc"}
 # Words that often trail a company's distinctive name ("Cerebras Systems" -> "cerebras").
 _GENERIC = {"ai", "labs", "lab", "systems", "technologies", "technology", "software", "group", "holdings",
-            "industries", "global", "international", "solutions", "networks", "health", "hq", "io", "app", "data"}
+            "industries", "global", "international", "solutions", "networks", "hq", "io", "app"}
 
 
 def candidates(company: dict) -> list[str]:
@@ -79,17 +79,27 @@ def names_match(company: str, board_name: str | None) -> bool:
 
 
 def mention_ratio(company: str, texts: list[str]) -> float:
+    """Share of postings that name the company as a proper noun.
+
+    "d-Matrix" matches "d-Matrix" and "d Matrix"; a capitalized name only
+    counts when capitalized in the text, so "Bright" isn't found in
+    "a bright future".
+    """
     texts = [t for t in texts if t]
     if not texts:
         return 0.0
-    words = [w for w in re.findall(r"[a-z0-9]+", company.lower()) if w not in _NOISE]
+    words = [w for w in re.findall(r"[A-Za-z0-9]+", company) if w.lower() not in _NOISE]
     core = list(words)
-    while len(core) > 1 and core[-1] in _GENERIC:
+    while len(core) > 1 and core[-1].lower() in _GENERIC:
         core.pop()
-    needles = {" ".join(words), " ".join(core)}
-    pattern = re.compile("|".join(rf"\b{re.escape(n)}\b" for n in needles if n), re.I)
-    hits = sum(1 for t in texts if pattern.search(t))
-    return hits / len(texts)
+    needles = {tuple(words), tuple(core)} - {()}
+    pattern = re.compile("|".join(r"\b" + r"[\s\-.]?".join(map(re.escape, n)) + r"\b" for n in needles), re.I)
+    proper = company[:1].isupper()
+
+    def names_it(text: str) -> bool:
+        return any(not proper or m.group(0)[:1].isupper() for m in pattern.finditer(text))
+
+    return sum(1 for t in texts if names_it(t)) / len(texts)
 
 
 def probe_company(company: dict) -> dict:
@@ -143,6 +153,16 @@ def run(limit: int | None = None, workers: int = 12, force: bool = False, names:
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
         results = dict(zip([c["name"] for c in todo], pool.map(probe_company, todo)))
+
+    # A board already assigned to another company is never a new match
+    # ("Cohere Health" must not get Cohere's board).
+    taken = {(c["ats"], str(c["slug"])): c["name"] for c in companies() if c.get("ats")}
+    for name, r in results.items():
+        b = r["best"]
+        if b and taken.get((b["ats"], b["slug"]), name) != name:
+            b["evidence"] += f"; board already used by {taken[(b['ats'], b['slug'])]}"
+            r["unverified"].append(b)
+            r["best"] = None
 
     hits = {n: r["best"] for n, r in results.items() if r["best"]}
     unverified = {n: r["unverified"] for n, r in results.items() if r["unverified"] and not r["best"]}

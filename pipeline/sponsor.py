@@ -26,7 +26,6 @@ from pathlib import Path
 from .config import DATA
 
 LCA_FILE = DATA / "lca" / "employers.json.gz"
-DOL_URL = "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY{fy}_Q{q}.xlsx"
 
 _SUFFIXES = {
     "INC", "INCORPORATED", "LLC", "L L C", "LLP", "LP", "L P", "CORP", "CORPORATION", "CO", "COMPANY", "LTD",

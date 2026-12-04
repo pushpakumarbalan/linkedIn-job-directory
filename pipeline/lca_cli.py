@@ -1,20 +1,48 @@
-"""Download DOL LCA disclosure files and rebuild data/lca/employers.json.gz."""
+"""Download DOL LCA disclosure files and rebuild data/lca/employers.json.gz.
+
+DOL publishes one file per fiscal-year quarter (each covers only that quarter),
+linked from the OFLC performance page. File locations have changed over time
+(FY2026 moved from /sites/dolgov/files/ETA/oflc/pdfs/ to /media/), so the links
+are read from the page rather than guessed.
+"""
 
 from __future__ import annotations
 
 import re
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
 from .config import settings, user_agent
-from .sponsor import DOL_URL, build
+from .sponsor import build
+
+PAGE = "https://www.dol.gov/agencies/eta/foreign-labor/performance"
+FALLBACK_URLS = [
+    "https://www.dol.gov/media/LCA_Disclosure_Data_FY{fy}_Q{q}.xlsx",
+    "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY{fy}_Q{q}.xlsx",
+]
+_LINK = re.compile(r'href="([^"]*LCA_Disclosure_Data_FY(\d{4})_Q(\d)\.xlsx)"', re.I)
+
+
+def _get(url: str, timeout: int = 600):
+    return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": user_agent()}), timeout=timeout)
+
+
+def find_links() -> dict[tuple[int, int], str]:
+    """{(fiscal_year, quarter): url} from DOL's performance-data page; {} if unreachable."""
+    try:
+        with _get(PAGE, timeout=60) as r:
+            html = r.read().decode("utf-8", "replace")
+    except (urllib.error.URLError, TimeoutError) as e:
+        print(f"Couldn't read {PAGE} ({e}); trying known file locations.")
+        return {}
+    return {(int(fy), int(q)): urllib.parse.urljoin(PAGE, href) for href, fy, q in _LINK.findall(html)}
 
 
 def _download(url: str, dest: Path) -> bool:
-    req = urllib.request.Request(url, headers={"User-Agent": user_agent()})
     try:
-        with urllib.request.urlopen(req, timeout=600) as r, open(dest, "wb") as f:
+        with _get(url) as r, open(dest, "wb") as f:
             while chunk := r.read(1 << 20):
                 f.write(chunk)
         return True
@@ -27,18 +55,16 @@ def _download(url: str, dest: Path) -> bool:
 
 
 def download(folder: Path) -> dict[int, list[Path]]:
-    """For each configured fiscal year, fetch the latest quarter published (Q4, else Q3...).
-
-    Each quarterly file is cumulative for its fiscal year, so one file per year is enough.
-    """
+    """Fetch every published quarter of each configured fiscal year."""
     folder.mkdir(parents=True, exist_ok=True)
+    links = find_links()
     found: dict[int, list[Path]] = {}
     for fy in settings()["sponsorship"]["fiscal_years"]:
-        for q in (4, 3, 2, 1):
+        for q in (1, 2, 3, 4):
             dest = folder / f"LCA_Disclosure_Data_FY{fy}_Q{q}.xlsx"
-            if dest.exists() or _download(DOL_URL.format(fy=fy, q=q), dest):
-                found[fy] = [dest]
-                break
+            urls = [links[(fy, q)]] if (fy, q) in links else [u.format(fy=fy, q=q) for u in FALLBACK_URLS]
+            if dest.exists() or any(_download(u, dest) for u in urls):
+                found.setdefault(fy, []).append(dest)
     return found
 
 
