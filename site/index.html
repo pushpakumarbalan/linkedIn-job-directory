@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Job Directory: live AI, inference and software jobs with H-1B history</title>
+<meta name="description" content="Open jobs from company career boards, refreshed every 30 minutes. Filter AI/ML, inference, GPU and software roles by level, country, remote, salary and H-1B sponsorship history. Free and open source.">
+<meta property="og:title" content="Open Job Directory">
+<meta property="og:description" content="Live AI, inference and software jobs from company career boards, with H-1B sponsorship history. Free and open source.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1E2935">
+<link rel="icon" href="favicon.ico">
+<link rel="alternate" type="application/rss+xml" title="All new jobs" href="feeds/all.xml">
+<link rel="alternate" type="application/rss+xml" title="AI / ML jobs" href="feeds/ai.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#results">Skip to results</a>
+
+<header class="board" aria-label="Latest arrivals">
+  <div class="board-top">
+    <h1 class="brand" id="brand">Open Job Directory</h1>
+    <nav class="top-links" aria-label="Project">
+      <a id="star-link" href="#">Star on GitHub</a>
+      <a href="#data" data-tab-link="data">RSS &amp; data</a>
+    </nav>
+  </div>
+  <p class="lede" id="lede">Open jobs from company career boards, refreshed every 30 minutes.</p>
+
+  <form class="search" role="search" onsubmit="return false">
+    <label for="q" class="visually-hidden">Search jobs</label>
+    <input id="q" type="search" autocomplete="off" spellcheck="false"
+           placeholder="Search jobs, companies, skills">
+  </form>
+
+  <section class="arrivals" aria-labelledby="arrivals-title">
+    <h2 id="arrivals-title" class="arrivals-title">Just arrived</h2>
+    <ol id="arrivals" class="arrivals-list"><li class="arrival-empty">Loading the board</li></ol>
+  </section>
+</header>
+
+<div class="tabs" role="tablist" aria-label="Sections">
+  <button role="tab" id="tab-jobs" aria-controls="panel-jobs" aria-selected="true" data-tab="jobs">Jobs</button>
+  <button role="tab" id="tab-companies" aria-controls="panel-companies" aria-selected="false" data-tab="companies">Companies &amp; universities</button>
+  <button role="tab" id="tab-data" aria-controls="panel-data" aria-selected="false" data-tab="data">Alerts, data &amp; API</button>
+</div>
+
+<main>
+  <section id="panel-jobs" role="tabpanel" aria-labelledby="tab-jobs">
+    <div class="filters" id="filters">
+      <div class="chips" role="group" aria-label="Role" id="role-chips"></div>
+      <div class="selects">
+        <label>Level
+          <select id="f-level">
+            <option value="">Any level</option>
+            <option value="intern">Internship</option>
+            <option value="new-grad">New grad / entry</option>
+            <option value="mid">Mid</option>
+            <option value="senior">Senior</option>
+            <option value="staff+">Staff and above</option>
+            <option value="management">Management</option>
+          </select>
+        </label>
+        <label>Country <select id="f-country"><option value="">Anywhere</option></select></label>
+        <label>Posted
+          <select id="f-posted">
+            <option value="">Any time</option>
+            <option value="visit">Since my last visit</option>
+            <option value="1">Last hour</option>
+            <option value="24">Last 24 hours</option>
+            <option value="72">Last 3 days</option>
+            <option value="168">Last week</option>
+            <option value="720">Last 30 days</option>
+          </select>
+        </label>
+        <label>H-1B history
+          <select id="f-sponsor">
+            <option value="">Any company</option>
+            <option value="1">Has filed H-1B LCAs</option>
+            <option value="50">50+ LCAs</option>
+            <option value="500">500+ LCAs</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="f-remote"> Remote</label>
+        <label class="check"><input type="checkbox" id="f-salary"> Salary listed</label>
+        <button type="button" class="reset" id="reset">Clear filters</button>
+      </div>
+    </div>
+
+    <div class="result-bar">
+      <p id="count" aria-live="polite">Loading jobs</p>
+      <p class="share"><button type="button" id="copy-link">Copy link to this search</button>
+        <a id="feed-link" href="feeds/all.xml">RSS for this role</a></p>
+    </div>
+
+    <ol id="results" class="results" tabindex="-1"></ol>
+    <button type="button" id="more" class="more" hidden>Show more jobs</button>
+  </section>
+
+  <section id="panel-companies" role="tabpanel" aria-labelledby="tab-companies" hidden>
+    <div class="dir-head">
+      <label for="dir-q" class="visually-hidden">Search companies and universities</label>
+      <input id="dir-q" type="search" placeholder="Find a company or university">
+      <label class="check"><input type="checkbox" id="dir-live"> Only companies with open jobs here</label>
+    </div>
+    <table class="directory">
+      <caption class="visually-hidden">Companies</caption>
+      <thead><tr><th scope="col">Company</th><th scope="col">Open jobs</th><th scope="col">H-1B LCAs</th><th scope="col">Links</th></tr></thead>
+      <tbody id="dir-body"></tbody>
+    </table>
+    <h2 class="section-title">Universities</h2>
+    <p class="note">Career pages for students and alumni, grouped by country.</p>
+    <div id="uni" class="uni"></div>
+  </section>
+
+  <section id="panel-data" role="tabpanel" aria-labelledby="tab-data" hidden>
+    <div class="prose">
+      <h2 class="section-title">Get new jobs without checking the site</h2>
+      <p>Each feed lists the 100 newest jobs and updates every 30 minutes. Paste a feed link into any RSS reader, or into Slack or Discord with an RSS bot.</p>
+      <ul id="feeds" class="feed-list"></ul>
+
+      <h2 class="section-title">Download the data</h2>
+      <p>Every open job as a file, rebuilt on each update. Free to use under CC0.</p>
+      <ul class="feed-list">
+        <li><a href="data/jobs.csv">jobs.csv</a> for spreadsheets</li>
+        <li><a href="data/jobs.jsonl">jobs.jsonl</a> with one job per line</li>
+        <li><a href="data/companies.json">companies.json</a> with boards, open-job counts and H-1B history</li>
+      </ul>
+
+      <h2 class="section-title">Where the data comes from</h2>
+      <p>Jobs come straight from each company's own applicant tracking system through its public job-board API: Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee and Workday. Nothing is scraped from LinkedIn or other job boards. Apply links go to the company's own posting.</p>
+      <p>Roles, levels and skills are tagged by open rules anyone can read and improve in <code>data/taxonomy.yaml</code>.</p>
+      <h2 class="section-title">What the H-1B number means</h2>
+      <p>It counts the certified H-1B Labor Condition Applications (LCAs) the company filed with the U.S. Department of Labor in recent fiscal years. A company files an LCA before an H-1B petition, so a high count shows a habit of sponsoring. It is not a count of approved visas, and it does not mean this particular role is open to sponsorship. Check with the employer.</p>
+      <p id="missing-company">Missing a company? <a id="add-company" href="#">Add it with one form</a>, no code needed.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p id="updated">Updated just now</p>
+  <p><a id="repo-link" href="#">Source code and data on GitHub</a>. Not affiliated with any employer or job board.</p>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>

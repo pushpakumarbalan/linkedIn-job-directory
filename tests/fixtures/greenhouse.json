@@ -1,0 +1,67 @@
+{
+ "jobs": [
+  {
+   "absolute_url": "https://job-boards.greenhouse.io/acme/jobs/4001",
+   "data_compliance": [],
+   "internal_job_id": 1,
+   "location": {
+    "name": "San Francisco, CA | New York City, NY"
+   },
+   "metadata": [],
+   "id": 4001,
+   "updated_at": "2026-12-02T10:00:00-05:00",
+   "first_published": "2026-11-28T09:00:00-05:00",
+   "requisition_id": "R1",
+   "title": "Software Engineer, Inference",
+   "content": "&lt;p&gt;You will optimize our &lt;strong&gt;inference engine&lt;/strong&gt; built on vLLM and CUDA kernels, with a KV cache that scales.&lt;/p&gt;&lt;p&gt;The annual base salary for this role is $300,000 - $405,000 USD.&lt;/p&gt;",
+   "departments": [
+    {
+     "id": 1,
+     "name": "Inference",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "offices": [
+    {
+     "id": 1,
+     "name": "San Francisco",
+     "location": "San Francisco, CA, United States",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ]
+  },
+  {
+   "absolute_url": "https://job-boards.greenhouse.io/acme/jobs/4002",
+   "id": 4002,
+   "location": {
+    "name": "London, UK"
+   },
+   "updated_at": "2026-12-01T10:00:00Z",
+   "title": "Account Executive, Enterprise",
+   "content": "&lt;p&gt;Sell our vLLM-based platform to enterprises.&lt;/p&gt;",
+   "departments": [
+    {
+     "name": "Sales"
+    }
+   ],
+   "offices": []
+  },
+  {
+   "absolute_url": "https://job-boards.greenhouse.io/acme/jobs/4003",
+   "id": 4003,
+   "location": {
+    "name": "Remote - US"
+   },
+   "updated_at": "2026-12-01T10:00:00Z",
+   "title": "Research Engineer, Pretraining",
+   "content": "&lt;p&gt;Scale distributed training with Megatron and FSDP on PyTorch.&lt;/p&gt;",
+   "departments": [],
+   "offices": []
+  }
+ ],
+ "meta": {
+  "total": 3
+ }
+}

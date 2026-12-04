@@ -1,0 +1,40 @@
+# Project settings. Everything the pipeline and the site need to know about the
+# project's identity lives here, so a rename is a one-file change.
+
+site:
+  # Working name. "LinkedIn" must not appear in the product name (LinkedIn's
+  # brand guidelines), so pick the final name before the relaunch.
+  name: Open Job Directory
+  tagline: Live AI/ML, inference and software jobs from company career boards, with H-1B sponsorship history. Free and open source.
+  url: https://pushpakumarbalan.github.io/linkedIn-job-directory/
+  repo: pushpakumarbalan/linkedIn-job-directory
+  # Optional community links shown in the header. Leave empty to hide.
+  discord: ""
+  telegram: ""
+  # Optional privacy-friendly analytics (GoatCounter site code, e.g. "myjobs").
+  goatcounter: ""
+
+fetch:
+  workers: 16
+  timeout_seconds: 30
+  retries: 2
+  # Minimum minutes between fetches of one board, per ATS. Workday boards are
+  # paginated 20 jobs per request, so they are refreshed less often.
+  min_interval_minutes:
+    default: 0
+    workday: 180
+
+retention:
+  # Closed jobs are kept this long in the state file (for stats), then dropped.
+  closed_days: 30
+
+readme:
+  new_window_hours: 24
+  max_rows: 50
+
+sponsorship:
+  # Fiscal years of DOL LCA disclosure data to include (newest first).
+  fiscal_years: [2026, 2025, 2024]
+  # A company shows the "sponsor" badge at or above this many certified H-1B
+  # LCAs across those years.
+  badge_min: 1

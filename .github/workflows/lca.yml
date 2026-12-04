@@ -1,0 +1,39 @@
+name: Refresh H-1B data
+
+# Monthly: download the newest DOL LCA disclosure files and rebuild
+# data/lca/employers.json.gz. DOL publishes new files about once a quarter.
+#
+# If dol.gov blocks the download from GitHub's servers, download the .xlsx
+# files in a browser from https://www.dol.gov/agencies/eta/foreign-labor/performance
+# and run locally:  python -m pipeline lca LCA_Disclosure_Data_FY2026_Q4.xlsx ...
+
+on:
+  schedule:
+    - cron: "41 9 20 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  lca:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - name: Download and rebuild
+        run: python -m pipeline lca --download --dir /tmp/lca
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/lca/employers.json.gz
+          git diff --cached --quiet && { echo "No change."; exit 0; }
+          git commit -m "Refresh H-1B LCA data from DOL disclosure files"
+          git pull --rebase --quiet origin "$GITHUB_REF_NAME" && git push

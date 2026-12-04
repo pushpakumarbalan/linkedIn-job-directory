@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this dataset or software, please cite it as below."
+title: "Open Job Directory: live, open dataset of AI/ML-systems and software job postings with H-1B sponsorship history"
+type: dataset
+authors:
+  - family-names: "Balan"
+    given-names: "Pushpa kumar"
+repository-code: "https://github.com/pushpakumarbalan/linkedIn-job-directory"
+url: "https://pushpakumarbalan.github.io/linkedIn-job-directory/"
+license: CC0-1.0
+version: "2.0.0"
+date-released: "2026-12-04"
+keywords:
+  - job postings
+  - labor market
+  - machine learning
+  - inference
+  - H-1B
+  - open data

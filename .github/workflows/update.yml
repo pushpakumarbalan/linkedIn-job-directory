@@ -1,0 +1,94 @@
+name: Update jobs
+
+# Every 30 minutes: fetch every company board, rebuild the site, feeds and
+# dataset, refresh the README table, and deploy to GitHub Pages.
+#
+# One-time setup: Settings -> Pages -> Build and deployment -> Source:
+# "GitHub Actions".
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update-jobs
+  cancel-in-progress: false
+
+jobs:
+  update:
+    # Scheduled runs only happen on the default branch; this guard also keeps
+    # manual runs on other branches from committing to main or deploying.
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get saved state from the data branch
+        run: |
+          url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads "$url" data >/dev/null 2>&1; then
+            git clone --quiet --depth 1 --branch data "$url" .data
+          else
+            echo "No data branch yet; this run starts fresh."
+            mkdir -p .data
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Fetch every board
+        id: fetch
+        run: python -m pipeline update --state .data/state
+
+      - name: Build site, feeds, dataset and README table
+        run: python -m pipeline build --state .data/state --out dist --readme
+
+      - name: Save state to the data branch
+        # The data branch always holds a single commit, so the repo doesn't grow.
+        run: |
+          cd .data
+          git init --quiet -b data 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --quiet --orphan "state-$GITHUB_RUN_ID"
+          git add -A state
+          git commit --quiet -m "State after run $GITHUB_RUN_ID"
+          git push --quiet --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:data
+
+      - name: Commit the README table and stats
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md data/stats.json
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git commit -m "Update jobs: ${{ steps.fetch.outputs.new_jobs }} new, ${{ steps.fetch.outputs.open_jobs }} open"
+          for attempt in 1 2 3; do
+            git pull --rebase --quiet origin "$GITHUB_REF_NAME" && git push --quiet && break
+            sleep $((attempt * 5))
+          done
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4

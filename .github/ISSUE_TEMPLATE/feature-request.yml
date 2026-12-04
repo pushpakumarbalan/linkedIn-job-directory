@@ -1,0 +1,15 @@
+name: Feature idea
+description: Suggest a filter, feed, integration or anything that would make the job search easier.
+labels: ["idea"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe the job-search problem first; we'll figure out the feature together.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?

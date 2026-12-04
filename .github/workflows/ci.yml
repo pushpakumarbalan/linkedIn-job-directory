@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - name: Check data files
+        run: python -m pipeline validate
+      - name: Unit tests
+        run: python -m pytest -q
+      - name: Site builds from sample data
+        run: python -m pipeline demo --out /tmp/demo && test -s /tmp/demo/site/data/jobs.json
+      - name: Site script parses
+        run: node --check site/app.js
+
+  live-adapters:
+    # Fetches a few real boards per ATS. Failures are reported, not blocking,
+    # because a single company changing its board shouldn't fail every PR.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pipeline smoke --per-ats 3
+
+  preview:
+    # On branches other than the default one (e.g. v2), crawl every board for
+    # real and upload the built site as an artifact, so you can review it with
+    # live data before merging. Nothing is committed or deployed.
+    if: github.event_name == 'push' && github.ref_name != github.event.repository.default_branch
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pipeline update --state /tmp/state
+      - run: python -m pipeline build --state /tmp/state --out dist --readme
+      - name: Summary
+        run: |
+          {
+            echo "## Preview build"
+            echo
+            echo "Download the **site-preview** artifact, unzip it and run"
+            echo '`python -m http.server -d site-preview` to browse it.'
+            echo
+            echo '```json'
+            cat data/stats.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          cp README.md dist/site/README.preview.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-preview
+          path: dist/site
+          retention-days: 14

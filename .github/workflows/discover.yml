@@ -1,0 +1,61 @@
+name: Discover company boards
+
+# Weekly: probe the supported ATS APIs for companies listed without a board,
+# then open a pull request with the matches for a person to review.
+#
+# One-time setup: Settings -> Actions -> General -> "Allow GitHub Actions to
+# create and approve pull requests".
+
+on:
+  schedule:
+    - cron: "23 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Re-probe companies checked in the last 45 days"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  discover:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Probe boards
+        id: discover
+        run: python -m pipeline discover --report /tmp/report.md ${{ inputs.force && '--force' || '' }}
+      - name: Check the result still validates
+        run: python -m pipeline validate
+      - name: Open a pull request
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet; then echo "No changes."; exit 0; fi
+          if [ "${{ steps.discover.outputs.found }}" = "0" ]; then
+            # Nothing new: just record which companies were checked.
+            git add data/discovery.json
+            git commit -m "Record board discovery check"
+            git pull --rebase --quiet origin "$GITHUB_REF_NAME" && git push
+            exit 0
+          fi
+          branch="discover/$(date -u +%Y-%m-%d)"
+          git checkout -b "$branch"
+          git add data/companies.yaml data/discovery.json
+          git commit -m "Add ${{ steps.discover.outputs.found }} discovered company boards"
+          git push --force origin "$branch"
+          gh pr create --base "$GITHUB_REF_NAME" --head "$branch" \
+            --title "Add ${{ steps.discover.outputs.found }} discovered company boards" \
+            --body-file /tmp/report.md || gh pr edit "$branch" --body-file /tmp/report.md

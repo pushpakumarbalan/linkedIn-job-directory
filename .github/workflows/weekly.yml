@@ -1,0 +1,62 @@
+name: Weekly metrics and data release
+
+# Every Monday:
+#  - save a metrics snapshot (stars, forks, traffic, coverage) under metrics/
+#  - publish the open dataset as a GitHub release, so each week's data has a
+#    permanent, citable URL (connect Zenodo to the repo to mint DOIs)
+#
+# Optional secret METRICS_TOKEN: a fine-grained token with read access to this
+# repo's "Administration" permission, needed for traffic numbers.
+
+on:
+  schedule:
+    - cron: "17 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  weekly:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Metrics snapshot
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m pipeline metrics
+
+      - name: Commit snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add metrics/
+          git diff --cached --quiet || git commit -m "Weekly metrics snapshot"
+          git pull --rebase --quiet origin "$GITHUB_REF_NAME" && git push
+
+      - name: Get saved state
+        run: |
+          url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git clone --quiet --depth 1 --branch data "$url" .data || mkdir -p .data
+
+      - name: Build the dataset
+        run: python -m pipeline build --state .data/state --out dist
+
+      - name: Publish release
+        run: |
+          tag="data-$(date -u +%Y-%m-%d)"
+          gh release create "$tag" dist/site/data/jobs.csv dist/site/data/jobs.jsonl dist/site/data/companies.json \
+            --title "Job data $(date -u +%Y-%m-%d)" \
+            --notes "Every open job tracked on $(date -u +%Y-%m-%d). Field definitions: docs/DATA.md. License: CC0." \
+            || echo "Release $tag already exists."

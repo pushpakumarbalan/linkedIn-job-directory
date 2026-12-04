@@ -1,0 +1,40 @@
+{
+ "offset": 0,
+ "limit": 100,
+ "totalFound": 1,
+ "content": [
+  {
+   "id": "744000012345",
+   "name": "Senior Data Engineer",
+   "uuid": "u-1",
+   "refNumber": "REF1",
+   "company": {
+    "identifier": "Visa",
+    "name": "Visa"
+   },
+   "releasedDate": "2026-12-02T08:00:00.000Z",
+   "location": {
+    "city": "Bengaluru",
+    "region": "KA",
+    "country": "in",
+    "remote": false
+   },
+   "industry": {
+    "id": "x",
+    "label": "Financial Services"
+   },
+   "department": {
+    "label": "Data"
+   },
+   "function": {
+    "label": "Engineering"
+   },
+   "typeOfEmployment": {
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "label": "Mid-Senior Level"
+   }
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+name: Report wrong data
+description: A job is tagged wrong, a link is broken, a closed job still shows, or an H-1B number looks off.
+title: "Wrong data: "
+labels: ["data quality"]
+body:
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What's wrong?
+      options:
+        - Wrong role, level or skill tag
+        - Broken or wrong apply link
+        - Job is closed but still listed
+        - H-1B number matched to the wrong employer
+        - Wrong location or country
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: job
+    attributes:
+      label: Job or company
+      description: Paste the job link, or the company name.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What should it say instead?

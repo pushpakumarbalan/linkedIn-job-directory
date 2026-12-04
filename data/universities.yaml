@@ -1,0 +1,750 @@
+- name: Massachusetts Institute of Technology (MIT)
+  country: US
+  linkedin: https://www.linkedin.com/school/mit/jobs/
+- name: Harvard University
+  country: US
+  linkedin: https://www.linkedin.com/school/harvard-university/jobs/
+- name: Stanford University
+  country: US
+  linkedin: https://www.linkedin.com/school/stanford-university/jobs/
+- name: California Institute of Technology (Caltech)
+  country: US
+  linkedin: https://www.linkedin.com/school/california-institute-of-technology/jobs/
+- name: Cornell University
+  country: US
+  linkedin: https://www.linkedin.com/school/cornell-university/jobs/
+- name: University of California, Berkeley
+  country: US
+  linkedin: https://www.linkedin.com/school/uc-berkeley/jobs/
+- name: University of Michigan
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-michigan/jobs/
+- name: University of Washington
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-washington/jobs/
+- name: Columbia University in the City of New York
+  country: US
+  linkedin: https://www.linkedin.com/school/columbia-university/jobs/
+- name: University of Pennsylvania
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-pennsylvania/jobs/
+- name: Yale University
+  country: US
+  linkedin: https://www.linkedin.com/school/yale-university/jobs/
+- name: University of Wisconsin-Madison
+  country: US
+  linkedin: https://www.linkedin.com/school/uwmadison/jobs/
+- name: University of California, Los Angeles (UCLA)
+  country: US
+  linkedin: https://www.linkedin.com/school/ucla/jobs/
+- name: The University of Texas at Austin
+  country: US
+  linkedin: https://www.linkedin.com/school/theuniversityoftexasataustin-/jobs/
+- name: Princeton University
+  country: US
+  linkedin: https://www.linkedin.com/school/princeton-university/jobs/
+- name: Purdue University
+  country: US
+  linkedin: https://www.linkedin.com/school/purdue-university/jobs/
+- name: University of Chicago
+  country: US
+  linkedin: https://www.linkedin.com/school/uchicago/jobs/
+- name: New York University (NYU)
+  country: US
+  linkedin: https://www.linkedin.com/school/new-york-university/jobs/
+- name: University of Minnesota
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-minnesota/jobs/
+- name: Johns Hopkins University
+  country: US
+  linkedin: https://www.linkedin.com/school/johns-hopkins-university/jobs/
+- name: University of California, San Diego (UCSD)
+  country: US
+  linkedin: https://www.linkedin.com/school/ucsandiego/jobs/
+- name: Carnegie Mellon University
+  country: US
+  linkedin: https://www.linkedin.com/school/carnegie-mellon-university/jobs/
+- name: Michigan State University
+  country: US
+  linkedin: https://www.linkedin.com/school/michigan-state-university/jobs/
+- name: Penn State University
+  country: US
+  linkedin: https://www.linkedin.com/school/penn-state-university/jobs/
+- name: University of Southern California (USC)
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-southern-california/jobs/
+- name: University of California, Davis
+  country: US
+  linkedin: https://www.linkedin.com/school/uc-davis/jobs/
+- name: University of North Carolina at Chapel Hill (UNC)
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-north-carolina-at-chapel-hill/jobs/
+- name: Duke University
+  country: US
+  linkedin: https://www.linkedin.com/school/duke-university/jobs/
+- name: University of Florida
+  country: US
+  linkedin: https://www.linkedin.com/school/uflorida/jobs/
+- name: Rutgers University
+  country: US
+  linkedin: https://www.linkedin.com/school/rutgersu/jobs/
+- name: University of Illinois Urbana-Champaign
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-illinois-at-urbana-champaign/jobs/
+- name: Arizona State University
+  country: US
+  linkedin: https://www.linkedin.com/school/arizona-state-university/jobs/
+- name: University of Maryland College Park
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-maryland/jobs/
+- name: University of Virginia
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-virginia/jobs/
+- name: University of Arizona
+  country: US
+  linkedin: https://www.linkedin.com/school/uarizona/jobs/
+- name: University of Colorado Boulder
+  country: US
+  linkedin: https://www.linkedin.com/school/cuboulder/jobs/
+- name: Texas A&M University
+  country: US
+  linkedin: https://www.linkedin.com/school/texas-a&m-university/jobs/
+- name: Northwestern University
+  country: US
+  linkedin: https://www.linkedin.com/school/northwestern-university/jobs/
+- name: The Ohio State University
+  country: US
+  linkedin: https://www.linkedin.com/school/the-ohio-state-university/jobs/
+- name: University of California, Irvine
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-california-irvine/jobs/
+- name: Boston University
+  country: US
+  linkedin: https://www.linkedin.com/school/boston-university/jobs/
+- name: Indiana University Bloomington
+  country: US
+  linkedin: https://www.linkedin.com/school/indiana-university-bloomington/jobs/
+- name: North Carolina State University
+  country: US
+  linkedin: https://www.linkedin.com/school/north-carolina-state-university/jobs/
+- name: The University of Utah
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-utah/jobs/
+- name: University of Pittsburgh
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-pittsburgh/jobs/
+- name: Tufts University
+  country: US
+  linkedin: https://www.linkedin.com/school/tufts-university/jobs/
+- name: Georgetown University
+  country: US
+  linkedin: https://www.linkedin.com/school/georgetown-university/jobs/
+- name: Washington University in St. Louis
+  country: US
+  linkedin: https://www.linkedin.com/school/washington-university-in-st-louis/jobs/
+- name: University of Nebraska-Lincoln
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-nebraska-lincoln/jobs/
+- name: Virginia Polytechnic Institute and State University (Virginia Tech)
+  country: US
+  linkedin: https://www.linkedin.com/school/virginia-tech/jobs/
+- name: University of California, Santa Barbara
+  country: US
+  linkedin: https://www.linkedin.com/school/ucsantabarbara/jobs/
+- name: Georgia Institute of Technology (Georgia Tech)
+  country: US
+  linkedin: https://www.linkedin.com/school/georgia-institute-of-technology/jobs/
+- name: University of Rochester
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-rochester/jobs/
+- name: Brown University
+  country: US
+  linkedin: https://www.linkedin.com/school/brown-university/jobs/
+- name: Brigham Young University (BYU)
+  country: US
+  linkedin: https://www.linkedin.com/school/brigham-young-university/jobs/
+- name: University of Georgia
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-georgia/jobs/
+- name: Iowa State University
+  country: US
+  linkedin: https://www.linkedin.com/school/iowa-state-university/jobs/
+- name: University of Iowa
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-iowa/jobs/
+- name: University of Massachusetts Amherst
+  country: US
+  linkedin: https://www.linkedin.com/school/umassamherst/jobs/
+- name: Oregon State University
+  country: US
+  linkedin: https://www.linkedin.com/school/oregon-state-university/jobs/
+- name: George Washington University
+  country: US
+  linkedin: https://www.linkedin.com/school/george-washington-university/jobs/
+- name: George Mason University
+  country: US
+  linkedin: https://www.linkedin.com/school/george-mason-university/jobs/
+- name: Vanderbilt University
+  country: US
+  linkedin: https://www.linkedin.com/school/vanderbilt-university/jobs/
+- name: Washington State University
+  country: US
+  linkedin: https://www.linkedin.com/school/washington-state-university/jobs/
+- name: University at Buffalo, State University of New York (SUNY Buffalo)
+  country: US
+  linkedin: https://www.linkedin.com/school/university-at-buffalo/jobs/
+- name: Syracuse University
+  country: US
+  linkedin: https://www.linkedin.com/school/syracuse-university/jobs/
+- name: University of South Florida
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-south-florida/jobs/
+- name: Colorado State University
+  country: US
+  linkedin: https://www.linkedin.com/school/colorado-state-university/jobs/
+- name: University of Notre Dame
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-notre-dame/jobs/
+- name: University of California, San Francisco (UCSF)
+  country: US
+  linkedin: https://www.linkedin.com/school/ucsf/jobs/
+- name: Dartmouth College
+  country: US
+  linkedin: https://www.linkedin.com/school/dartmouth-college/jobs/
+- name: Florida State University
+  country: US
+  linkedin: https://www.linkedin.com/school/florida-state-university/jobs/
+- name: Rice University
+  country: US
+  linkedin: https://www.linkedin.com/school/rice-university/jobs/
+- name: University of Oregon
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-oregon/jobs/
+- name: University of California, Santa Cruz
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-california-santa-cruz/jobs/
+- name: University of Connecticut
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-connecticut/jobs/
+- name: Emory University
+  country: US
+  linkedin: https://www.linkedin.com/school/emory-university/jobs/
+- name: University of Houston
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-houston/jobs/
+- name: University of Illinois Chicago (UIC)
+  country: US
+  linkedin: https://www.linkedin.com/school/uic/jobs/
+- name: University of Kentucky
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-kentucky/jobs/
+- name: University of California, Riverside
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-california-riverside/jobs/
+- name: University of Delaware
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-delaware/jobs/
+- name: Georgia State University
+  country: US
+  linkedin: https://www.linkedin.com/school/georgia-state-university/jobs/
+- name: Northeastern University
+  country: US
+  linkedin: https://www.linkedin.com/school/northeastern-university/jobs/
+- name: University of Kansas
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-kansas/jobs/
+- name: University of Missouri
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-missouri/jobs/
+- name: The University of Tennessee, Knoxville
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-tennessee-knoxville/jobs/
+- name: University of New Mexico
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-new-mexico/jobs/
+- name: University of Central Florida
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-central-florida/jobs/
+- name: Rochester Institute of Technology
+  country: US
+  linkedin: https://www.linkedin.com/school/rochester-institute-of-technology/jobs/
+- name: University of Miami
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-miami/jobs/
+- name: University of South Carolina
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-south-carolina/jobs/
+- name: Boston College
+  country: US
+  linkedin: https://www.linkedin.com/school/boston-college/jobs/
+- name: University of Phoenix
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-phoenix/jobs/
+- name: Louisiana State University
+  country: US
+  linkedin: https://www.linkedin.com/school/louisiana-state-university/jobs/
+- name: Temple University
+  country: US
+  linkedin: https://www.linkedin.com/school/temple-university/jobs/
+- name: University of North Texas
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-north-texas/jobs/
+- name: Clemson University
+  country: US
+  linkedin: https://www.linkedin.com/school/clemson-university/jobs/
+- name: University of New Hampshire
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-new-hampshire/jobs/
+- name: Fordham University
+  country: US
+  linkedin: https://www.linkedin.com/school/fordham-university/jobs/
+- name: Drexel University
+  country: US
+  linkedin: https://www.linkedin.com/school/drexel-university/jobs/
+- name: San Diego State University
+  country: US
+  linkedin: https://www.linkedin.com/school/san-diego-state-university/jobs/
+- name: Florida International University
+  country: US
+  linkedin: https://www.linkedin.com/school/florida-international-university/jobs/
+- name: The University of Oklahoma
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-oklahoma/jobs/
+- name: American University
+  country: US
+  linkedin: https://www.linkedin.com/school/american-university/jobs/
+- name: The University of Alabama
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-alabama/jobs/
+- name: University of Cincinnati
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-cincinnati/jobs/
+- name: University of Vermont
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-vermont/jobs/
+- name: Case Western Reserve University
+  country: US
+  linkedin: https://www.linkedin.com/school/case-western-reserve-university/jobs/
+- name: Virginia Commonwealth University
+  country: US
+  linkedin: https://www.linkedin.com/school/virginia-commonwealth-university/jobs/
+- name: Utah State University
+  country: US
+  linkedin: https://www.linkedin.com/school/utah-state-university/jobs/
+- name: Rensselaer Polytechnic Institute
+  country: US
+  linkedin: https://www.linkedin.com/school/rensselaer-polytechnic-institute/jobs/
+- name: Oklahoma State University
+  country: US
+  linkedin: https://www.linkedin.com/school/oklahoma-state-university/jobs/
+- name: The University of Tennessee at Martin
+  country: US
+  linkedin: https://www.linkedin.com/school/the-university-of-tennessee-at-martin/jobs/
+- name: Baylor University
+  country: US
+  linkedin: https://www.linkedin.com/school/baylor-university/jobs/
+- name: West Virginia University
+  country: US
+  linkedin: https://www.linkedin.com/school/west-virginia-university/jobs/
+- name: Auburn University
+  country: US
+  linkedin: https://www.linkedin.com/school/auburn-university/jobs/
+- name: University of Maryland, Baltimore County
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-maryland-baltimore-county/jobs/
+- name: Stony Brook University
+  country: US
+  linkedin: https://www.linkedin.com/school/stony-brook-university/jobs/
+- name: University of Alabama at Birmingham
+  country: US
+  linkedin: https://www.linkedin.com/school/uab/jobs/
+- name: Tulane University
+  country: US
+  linkedin: https://www.linkedin.com/school/tulane-university/jobs/
+- name: Portland State University
+  country: US
+  linkedin: https://www.linkedin.com/school/portland-state-university/jobs/
+- name: Wayne State University
+  country: US
+  linkedin: https://www.linkedin.com/school/wayne-state-university/jobs/
+- name: California State University, Northridge
+  country: US
+  linkedin: https://www.linkedin.com/school/california-state-university-northridge/jobs/
+- name: San José State University
+  country: US
+  linkedin: https://www.linkedin.com/school/san-jose-state-university/jobs/
+- name: University of Wisconsin-Milwaukee
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-wisconsin-milwaukee/jobs/
+- name: University at Albany, State University of New York (SUNY Albany)
+  country: US
+  linkedin: https://www.linkedin.com/school/university-at-albany/jobs/
+- name: University of Arkansas
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-arkansas/jobs/
+- name: San Francisco State University
+  country: US
+  linkedin: https://www.linkedin.com/school/san-francisco-state-university/jobs/
+- name: Brandeis University
+  country: US
+  linkedin: https://www.linkedin.com/school/brandeis-university/jobs/
+- name: Southern Methodist University (SMU)
+  country: US
+  linkedin: https://www.linkedin.com/school/southern-methodist-university/jobs/
+- name: Kent State University
+  country: US
+  linkedin: https://www.linkedin.com/school/kent-state-university/jobs/
+- name: University of Nevada, Reno
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-nevada-reno/jobs/
+- name: Mississippi State University
+  country: US
+  linkedin: https://www.linkedin.com/school/mississippi-state-university/jobs/
+- name: The University of Texas at Dallas
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-texas-at-dallas/jobs/
+- name: Texas Tech University
+  country: US
+  linkedin: https://www.linkedin.com/school/texas-tech-university/jobs/
+- name: Northern Illinois University
+  country: US
+  linkedin: https://www.linkedin.com/school/northern-illinois-university/jobs/
+- name: College of William & Mary
+  country: US
+  linkedin: https://www.linkedin.com/school/college-of-william-&-mary/jobs/
+- name: Kansas State University
+  country: US
+  linkedin: https://www.linkedin.com/school/kansas-state-university/jobs/
+- name: Indiana University-Purdue University Indianapolis (IUPUI)
+  country: US
+  linkedin: https://www.linkedin.com/school/iupui/jobs/
+- name: Marquette University
+  country: US
+  linkedin: https://www.linkedin.com/school/marquette-university/jobs/
+- name: Michigan Technological University
+  country: US
+  linkedin: https://www.linkedin.com/school/michigan-technological-university/jobs/
+- name: University of North Carolina at Charlotte
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-north-carolina-at-charlotte/jobs/
+- name: Northern Arizona University
+  country: US
+  linkedin: https://www.linkedin.com/school/northern-arizona-university/jobs/
+- name: University of Rhode Island
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-rhode-island/jobs/
+- name: University of Denver
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-denver/jobs/
+- name: University of Idaho
+  country: US
+  linkedin: https://www.linkedin.com/school/university-of-idaho/jobs/
+- name: United States Military Academy (West Point)
+  country: US
+  linkedin: https://www.linkedin.com/school/usma/jobs/
+- name: Loyola University Chicago
+  country: US
+  linkedin: https://www.linkedin.com/school/loyola-university-chicago/jobs/
+- name: Santa Clara University
+  country: US
+  linkedin: https://www.linkedin.com/school/santa-clara-university/jobs/
+- name: Florida Atlantic University
+  country: US
+  linkedin: https://www.linkedin.com/school/florida-atlantic-university/jobs/
+- name: University of Cambridge
+  country: UK
+  linkedin: https://www.linkedin.com/school/university-of-cambridge/jobs/
+- name: University of Oxford
+  country: UK
+  linkedin: https://www.linkedin.com/school/oxforduni/jobs/
+- name: Imperial College London
+  country: UK
+  linkedin: https://www.linkedin.com/school/imperial-college-london/jobs/
+- name: UCL (University College London)
+  country: UK
+  linkedin: https://www.linkedin.com/school/university-college-london/jobs/
+- name: University of Edinburgh
+  country: UK
+  linkedin: https://www.linkedin.com/school/university-of-edinburgh/jobs/
+- name: University of Manchester
+  country: UK
+  linkedin: https://www.linkedin.com/school/university-of-manchester/jobs/
+- name: University of Toronto
+  country: Canada
+  linkedin: https://www.linkedin.com/school/university-of-toronto/jobs/
+- name: University of Waterloo
+  country: Canada
+  linkedin: https://www.linkedin.com/school/uwaterloo/jobs/
+- name: University of British Columbia (UBC)
+  country: Canada
+  linkedin: https://www.linkedin.com/school/universityofbc/jobs/
+- name: McGill University
+  country: Canada
+  linkedin: https://www.linkedin.com/school/mcgill-university/jobs/
+- name: University of Alberta
+  country: Canada
+  linkedin: https://www.linkedin.com/school/university-of-alberta/jobs/
+- name: University of Montreal
+  country: Canada
+  linkedin: https://www.linkedin.com/school/universite-de-montreal/jobs/
+- name: Australian National University (ANU)
+  country: Australia
+  linkedin: https://www.linkedin.com/school/australian-national-university/jobs/
+- name: University of Melbourne
+  country: Australia
+  linkedin: https://www.linkedin.com/school/university-of-melbourne/jobs/
+- name: University of Sydney
+  country: Australia
+  linkedin: https://www.linkedin.com/school/university-of-sydney/jobs/
+- name: University of Queensland
+  country: Australia
+  linkedin: https://www.linkedin.com/school/university-of-queensland/jobs/
+- name: University of New South Wales (UNSW)
+  country: Australia
+  linkedin: https://www.linkedin.com/school/unsw/jobs/
+- name: Technical University of Munich (TUM)
+  country: Germany
+  linkedin: https://www.linkedin.com/school/technische-universitat-munchen/jobs/
+- name: Heidelberg University
+  country: Germany
+  linkedin: https://www.linkedin.com/school/uni-heidelberg/jobs/
+- name: Humboldt University of Berlin
+  country: Germany
+  linkedin: https://www.linkedin.com/school/humboldt-university-berlin/jobs/
+- name: University of Freiburg
+  country: Germany
+  linkedin: https://www.linkedin.com/school/albert-ludwigs-universitaet-freiburg/jobs/
+- name: PSL Research University Paris (Paris Sciences et Lettres)
+  country: France
+  linkedin: https://www.linkedin.com/school/universite-paris-dauphine-psl/jobs/
+- name: Sorbonne University
+  country: France
+  linkedin: https://www.linkedin.com/school/sorbonne-universite/jobs/
+- name: École Normale Supérieure (ENS Paris)
+  country: France
+  linkedin: https://www.linkedin.com/school/ecole-normale-superieure-de-paris/jobs/
+- name: University of Paris (Université de Paris)
+  country: France
+  linkedin: https://www.linkedin.com/school/universite-de-paris/jobs/
+- name: University of Paris-Saclay
+  country: France
+  linkedin: https://www.linkedin.com/school/universite-paris-saclay/jobs/
+- name: Marie Curie University (Université Pierre et Marie Curie)
+  country: France
+  linkedin: https://www.linkedin.com/school/pierre-and-marie-curie-university-uptm/jobs/
+- name: ETH Zurich (Swiss Federal Institute of Technology)
+  country: Switzerland
+  linkedin: https://www.linkedin.com/school/eth-zurich/jobs/
+- name: University of Zurich
+  country: Switzerland
+  linkedin: https://www.linkedin.com/school/university-of-zurich/jobs/
+- name: EPFL (École Polytechnique Fédérale de Lausanne)
+  country: Switzerland
+  linkedin: https://www.linkedin.com/school/epfl/jobs/
+- name: University of Geneva
+  country: Switzerland
+  linkedin: https://www.linkedin.com/school/universite-de-geneve/jobs/
+- name: University of Basel
+  country: Switzerland
+  linkedin: https://www.linkedin.com/school/university-of-basel/jobs/
+- name: University of Amsterdam
+  country: Netherlands
+  linkedin: https://www.linkedin.com/school/university-of-amsterdam/jobs/
+- name: Delft University of Technology
+  country: Netherlands
+  linkedin: https://www.linkedin.com/school/delft-university-of-technology/jobs/
+- name: Utrecht University
+  country: Netherlands
+  linkedin: https://www.linkedin.com/school/utrecht-university/jobs/
+- name: Leiden University
+  country: Netherlands
+  linkedin: https://www.linkedin.com/school/leiden-university/jobs/
+- name: Erasmus University Rotterdam
+  country: Netherlands
+  linkedin: https://www.linkedin.com/school/erasmus-university-rotterdam/jobs/
+- name: University of Helsinki
+  country: Finland
+  linkedin: https://www.linkedin.com/school/university-of-helsinki/jobs/
+- name: IIT Bombay
+  country: India
+  linkedin: https://www.linkedin.com/school/iit-bombay/jobs/
+- name: IIT Delhi
+  country: India
+  linkedin: https://www.linkedin.com/school/indian-institute-of-technology-delhi/jobs/
+- name: IIT Madras
+  country: India
+  linkedin: https://www.linkedin.com/school/indian-institute-of-technology-madras/jobs/
+- name: Indian Institute of Science (IISc) Bangalore
+  country: India
+  linkedin: https://www.linkedin.com/school/indian-institute-of-science/jobs/
+- name: IIT Kanpur
+  country: India
+  linkedin: https://www.linkedin.com/school/iit-kanpur/jobs/
+- name: IIT Kharagpur
+  country: India
+  linkedin: https://www.linkedin.com/school/iit-kharagpur/jobs/
+- name: IIT Roorkee
+  country: India
+  linkedin: https://www.linkedin.com/school/indian-institute-of-technology-roorkee/jobs/
+- name: NIT Trichy
+  country: India
+  linkedin: https://www.linkedin.com/school/national-institute-of-technology-trichy/jobs/
+- name: IIT Guwahati
+  country: India
+  linkedin: https://www.linkedin.com/school/indian-institute-of-technology-guwahati/jobs/
+- name: IIT Hyderabad
+  country: India
+  linkedin: https://www.linkedin.com/school/iithyderabad/jobs/
+- name: IIT Indore
+  country: India
+  linkedin: https://www.linkedin.com/school/iit-indore/jobs/
+- name: IIT Ropar
+  country: India
+  linkedin: https://www.linkedin.com/school/iit-ropar/jobs/
+- name: IIT Gandhinagar
+  country: India
+  linkedin: https://www.linkedin.com/school/iit-gandhinagar/jobs/
+- name: IIT Patna
+  country: India
+  linkedin: https://www.linkedin.com/school/iitpatna/jobs/
+- name: IIT Bhubaneswar
+  country: India
+  linkedin: https://www.linkedin.com/school/iit-bhubaneswar/jobs/
+- name: IIT Jodhpur
+  country: India
+  linkedin: https://www.linkedin.com/school/iit-jodhpur/jobs/
+- name: IIT Mandi
+  country: India
+  linkedin: https://www.linkedin.com/school/iit-mandi/jobs/
+- name: IIT (ISM) Dhanbad
+  country: India
+  linkedin: https://www.linkedin.com/school/indian-institute-of-technology-indian-school-of-mines-dhanbad/jobs/
+- name: NIT Warangal
+  country: India
+  linkedin: https://www.linkedin.com/school/national-institute-of-technology-warangal/jobs/
+- name: NIT Surathkal
+  country: India
+  linkedin: https://www.linkedin.com/school/nit-surathkal/jobs/
+- name: NIT Calicut
+  country: India
+  linkedin: https://www.linkedin.com/school/nit-calicut/jobs/
+- name: NIT Rourkela
+  country: India
+  linkedin: https://www.linkedin.com/school/nit-rourkela/jobs/
+- name: NIT Durgapur
+  country: India
+  linkedin: https://www.linkedin.com/school/nit-durgapur/jobs/
+- name: NIT Kurukshetra
+  country: India
+  linkedin: https://www.linkedin.com/school/nitkurukshetra/jobs/
+- name: NIT Silchar
+  country: India
+  linkedin: https://www.linkedin.com/school/nit-silchar/jobs/
+- name: NIT Jamshedpur
+  country: India
+  linkedin: https://www.linkedin.com/school/national-institute-of-technology-jamshedpur/jobs/
+- name: NIT Hamirpur
+  country: India
+  linkedin: https://www.linkedin.com/school/nit-hamirpur/jobs/
+- name: NIT Raipur
+  country: India
+  linkedin: https://www.linkedin.com/school/nit-raipur/jobs/
+- name: NIT Meghalaya
+  country: India
+  linkedin: https://www.linkedin.com/school/national-institute-of-technology-meghalaya/jobs/
+- name: Tsinghua University
+  country: China
+  linkedin: https://www.linkedin.com/school/tsinghua-university/jobs/
+- name: Peking University
+  country: China
+  linkedin: https://www.linkedin.com/school/peking-university/jobs/
+- name: Fudan University
+  country: China
+  linkedin: https://www.linkedin.com/school/fudan-university/jobs/
+- name: Shanghai Jiao Tong University
+  country: China
+  linkedin: https://www.linkedin.com/school/shanghai-jiao-tong-university/jobs/
+- name: Zhejiang University
+  country: China
+  linkedin: https://www.linkedin.com/school/zhejiang-university/jobs/
+- name: University of Hong Kong (HKU)
+  country: China
+  linkedin: https://www.linkedin.com/school/university-of-hong-kong/jobs/
+- name: Hong Kong University of Science and Technology (HKUST)
+  country: China
+  linkedin: https://www.linkedin.com/school/the-hong-kong-university-of-science-and-technology/jobs/
+- name: Chinese University of Hong Kong (CUHK)
+  country: China
+  linkedin: https://www.linkedin.com/school/chinese-university-of-hong-kong/jobs/
+- name: City University of Hong Kong (CityU)
+  country: China
+  linkedin: https://www.linkedin.com/school/city-university-of-hong-kong/jobs/
+- name: Hong Kong Polytechnic University (PolyU)
+  country: China
+  linkedin: https://www.linkedin.com/school/hong-kong-polytechnic-university/jobs/
+- name: University of Tokyo
+  country: Japan
+  linkedin: https://www.linkedin.com/school/university-of-tokyo/jobs/
+- name: Kyoto University
+  country: Japan
+  linkedin: https://www.linkedin.com/school/kyoto-university/jobs/
+- name: Osaka University
+  country: Japan
+  linkedin: https://www.linkedin.com/school/osaka-university/jobs/
+- name: Tohoku University
+  country: Japan
+  linkedin: https://www.linkedin.com/school/tohoku-university/jobs/
+- name: Tokyo Institute of Technology
+  country: Japan
+  linkedin: https://www.linkedin.com/school/tokyo-institute-of-technology/jobs/
+- name: Seoul National University (SNU)
+  country: South Korea
+  linkedin: https://www.linkedin.com/school/seoul-national-university/jobs/
+- name: Korea Advanced Institute of Science and Technology (KAIST)
+  country: South Korea
+  linkedin: https://www.linkedin.com/school/kaist/jobs/
+- name: Pohang University of Science and Technology (POSTECH)
+  country: South Korea
+  linkedin: https://www.linkedin.com/school/postech/jobs/
+- name: Yonsei University
+  country: South Korea
+  linkedin: https://www.linkedin.com/school/yonsei-university/jobs/
+- name: Korea University
+  country: South Korea
+  linkedin: https://www.linkedin.com/school/korea-university/jobs/
+- name: National University of Singapore (NUS)
+  country: Singapore
+  linkedin: https://www.linkedin.com/school/national-university-of-singapore/jobs/
+- name: Nanyang Technological University (NTU)
+  country: Singapore
+  linkedin: https://www.linkedin.com/school/nanyang-technological-university/jobs/
+- name: Karolinska Institute
+  country: Sweden
+  linkedin: https://www.linkedin.com/school/karolinska-institute/jobs/
+- name: Uppsala University
+  country: Sweden
+  linkedin: https://www.linkedin.com/school/uppsala-university/jobs/
+- name: Lund University
+  country: Sweden
+  linkedin: https://www.linkedin.com/school/lund-university/jobs/
+- name: Stockholm University
+  country: Sweden
+  linkedin: https://www.linkedin.com/school/stockholm-university/jobs/
+- name: KTH Royal Institute of Technology
+  country: Sweden
+  linkedin: https://www.linkedin.com/school/kth-royal-institute-of-technology/jobs/
+- name: University of Auckland
+  country: New Zealand
+  linkedin: https://www.linkedin.com/school/university-of-auckland/jobs/
+- name: University of Otago
+  country: New Zealand
+  linkedin: https://www.linkedin.com/school/university-of-otago/jobs/
+- name: Victoria University of Wellington
+  country: New Zealand
+  linkedin: https://www.linkedin.com/school/victoria-university-of-wellington/jobs/
+- name: University of Canterbury
+  country: New Zealand
+  linkedin: https://www.linkedin.com/school/university-of-canterbury/jobs/
+- name: Massey University
+  country: New Zealand
+  linkedin: https://www.linkedin.com/school/massey-university/jobs/

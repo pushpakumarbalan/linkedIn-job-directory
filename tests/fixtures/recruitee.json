@@ -1,0 +1,22 @@
+{
+ "offers": [
+  {
+   "id": 991,
+   "title": "Staff GPU Kernel Engineer",
+   "slug": "staff-gpu-kernel-engineer",
+   "careers_url": "https://example.recruitee.com/o/staff-gpu-kernel-engineer",
+   "location": "Amsterdam, Netherlands",
+   "city": "Amsterdam",
+   "country": "Netherlands",
+   "country_code": "NL",
+   "remote": false,
+   "hybrid": true,
+   "on_site": false,
+   "department": "Engineering",
+   "employment_type_code": "fulltime",
+   "published_at": "2026-12-01 09:00:00 UTC",
+   "description": "<p>Write CUDA and CUTLASS kernels.</p>",
+   "requirements": "<p>C++</p>"
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+[
+ {
+  "additionalPlain": "We sponsor visas.",
+  "categories": {
+   "commitment": "Full-time",
+   "department": "Engineering",
+   "location": "Paris",
+   "team": "Compiler",
+   "allLocations": [
+    "Paris",
+    "London"
+   ]
+  },
+  "createdAt": 1764500000000,
+  "descriptionPlain": "Write MLIR passes and Triton kernels for our accelerators.",
+  "id": "a1b2c3",
+  "lists": [
+   {
+    "text": "Requirements",
+    "content": "<li>C++</li><li>CUDA</li>"
+   }
+  ],
+  "text": "ML Compiler Engineer",
+  "country": "FR",
+  "workplaceType": "hybrid",
+  "hostedUrl": "https://jobs.lever.co/mistral/a1b2c3",
+  "applyUrl": "https://jobs.lever.co/mistral/a1b2c3/apply",
+  "salaryRange": {
+   "currency": "EUR",
+   "interval": "per-year-salary",
+   "min": 90000,
+   "max": 140000
+  }
+ },
+ {
+  "categories": {
+   "commitment": "Internship",
+   "location": "Paris",
+   "team": "Research"
+  },
+  "createdAt": 1764600000000,
+  "descriptionPlain": "Summer internship on LLM evaluation.",
+  "id": "d4e5f6",
+  "text": "Research Intern, LLM Evaluation (Summer 2027)",
+  "workplaceType": "onsite",
+  "hostedUrl": "https://jobs.lever.co/mistral/d4e5f6"
+ }
+]

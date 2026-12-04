@@ -1,0 +1,23 @@
+{
+ "total": 2,
+ "jobPostings": [
+  {
+   "title": "Senior Deep Learning Inference Engineer",
+   "externalPath": "/job/US-CA-Santa-Clara/Senior-Deep-Learning-Inference-Engineer_JR2001",
+   "locationsText": "US, CA, Santa Clara",
+   "postedOn": "Posted Today",
+   "bulletFields": [
+    "JR2001"
+   ]
+  },
+  {
+   "title": "ASIC Verification Engineer",
+   "externalPath": "/job/Taiwan-Taipei/ASIC-Verification-Engineer_JR2002",
+   "locationsText": "2 Locations",
+   "postedOn": "Posted 30+ Days Ago",
+   "bulletFields": [
+    "JR2002"
+   ]
+  }
+ ]
+}

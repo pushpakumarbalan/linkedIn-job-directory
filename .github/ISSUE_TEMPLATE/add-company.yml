@@ -1,0 +1,36 @@
+name: Add a company
+description: Suggest a company whose jobs should be listed. No code needed.
+title: "Add company: "
+labels: ["add company"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Company name
+      placeholder: Example AI
+    validations:
+      required: true
+  - type: input
+    id: careers
+    attributes:
+      label: Careers page or job board URL
+      description: Any page that lists the company's open jobs. A Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee or Workday link is ideal.
+      placeholder: https://job-boards.greenhouse.io/exampleai
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of company is it?
+      options:
+        - AI lab (trains models)
+        - AI infrastructure / inference / developer tools
+        - AI chips / hardware
+        - AI applications
+        - AI data / labeling
+        - Not an AI company
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?
+      description: Other legal names (helps match H-1B records), countries it hires in, etc.

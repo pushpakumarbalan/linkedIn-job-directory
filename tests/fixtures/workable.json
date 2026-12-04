@@ -1,0 +1,39 @@
+{
+ "name": "Hugging Face",
+ "description": "",
+ "jobs": [
+  {
+   "title": "Machine Learning Engineer - Open Source",
+   "shortcode": "ABC123",
+   "code": "",
+   "employment_type": "Full-time",
+   "telecommuting": true,
+   "department": "Open Source",
+   "url": "https://apply.workable.com/j/ABC123",
+   "shortlink": "https://apply.workable.com/j/ABC123",
+   "application_url": "https://apply.workable.com/j/ABC123/apply",
+   "published_on": "2026-11-30",
+   "created_at": "2026-11-30",
+   "country": "France",
+   "city": "Paris",
+   "state": "",
+   "description": "<p>Maintain transformers and text-generation-inference. Rust a plus.</p>",
+   "locations": [
+    {
+     "country": "France",
+     "countryCode": "FR",
+     "city": "Paris",
+     "region": "\u00cele-de-France",
+     "hidden": false
+    },
+    {
+     "country": "United States",
+     "countryCode": "US",
+     "city": "New York",
+     "region": "New York",
+     "hidden": false
+    }
+   ]
+  }
+ ]
+}

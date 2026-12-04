@@ -1,0 +1,216 @@
+# Role taxonomy used to tag every job. Contributor-editable.
+#
+# How tagging works (pipeline/classify.py):
+#   1. Each family's `title` regexes are matched against the job title
+#      (case-insensitive). Every match adds the family as a tag.
+#   2. `keywords` are matched against the job description, but only when the
+#      title already matched an engineering or research family. This keeps a
+#      sales role that mentions "vLLM" from being tagged as an inference job.
+#   3. The job's primary `role` is the matched family that comes first in this
+#      file, so put the most specific families first.
+#   4. `title_ai_lab` patterns count only at companies tagged `ai-lab` in
+#      data/companies.yaml.
+#
+# Change a rule? Add a case to tests/test_classify.py so the change is checked.
+
+families:
+  - id: inference
+    label: Inference & Serving
+    ai: true
+    engineering: true
+    title:
+      - '\binference\b'
+      - '\b(model|llm|ml|ai) serving\b'
+      - '\bserving (infra|infrastructure|systems?|platform)\b'
+      - '\b(llm|model|ml) (runtime|optimi[sz]ation)\b'
+      - '\b(gpu|ml|ai|llm) performance\b'
+      - '\bperformance engineer\b.*\b(gpu|ml|ai|llm|model)'
+    keywords:
+      - vllm
+      - sglang
+      - tensorrt
+      - tensorrt-llm
+      - triton inference
+      - text generation inference
+      - 'kv[- ]cache'
+      - speculative decoding
+      - continuous batching
+      - paged ?attention
+      - onnx runtime
+      - llama\.cpp
+      - model serving
+      - inference (engine|stack|server|optimi[sz]ation)
+      - 'quantization'
+
+  - id: kernels-compilers
+    label: GPU Kernels & ML Compilers
+    ai: true
+    engineering: true
+    title:
+      - '\bcuda\b'
+      - '\b(gpu|accelerator|ml|ai|tpu) (kernel|compiler)s?\b'
+      - '\bkernel (engineer|developer)\b'
+      - '\b(ml|ai|deep learning|graph) compiler\b'
+      - '\bcompiler engineer\b'
+    keywords:
+      - cuda
+      - cutlass
+      - '\btriton\b'
+      - mlir
+      - '\bxla\b'
+      - '\btvm\b'
+      - ptx
+      - rocm
+      - flashattention
+
+  - id: ml-infra
+    label: ML Infrastructure & Platform
+    ai: true
+    engineering: true
+    title:
+      - '\b(ml|ai|machine learning|llm|model) (infra|infrastructure|platform|systems|ops)\b'
+      - '\bmlops\b'
+      - '\bllmops\b'
+      - '\btraining (infra|infrastructure|platform|systems)\b'
+      - '\b(gpu|accelerator|compute) (infra|infrastructure|platform|cluster)'
+      - '\bsupercomputing\b'
+      - '\bhpc\b'
+    keywords:
+      - '(?<![-\w])ray(?![-\w])(?! ?(tracing|ban))'
+      - kubeflow
+      - slurm
+      - '\bnccl\b'
+      - infiniband
+      - gpu cluster
+      - feature store
+      - model registry
+
+  - id: training
+    label: Training & Post-training
+    ai: true
+    engineering: true
+    title:
+      - '\bpre-?training\b'
+      - '\bpost-?training\b'
+      - '\b(distributed|large[- ]scale|model) training\b'
+      - '\brlhf\b'
+      - '\breinforcement learning\b'
+      - '\bfine-?tuning\b'
+    keywords:
+      - megatron
+      - deepspeed
+      - '\bfsdp\b'
+      - '\brlhf\b'
+      - '\bdpo\b'
+      - pretraining
+
+  - id: research
+    label: Research
+    ai: true
+    engineering: true
+    title:
+      - '\bresearch (scientist|engineer)\b'
+      - '\b(ai|ml) researcher\b'
+      - '\bresearch(er)?\b.*\b(ai|ml|llm|machine learning|deep learning|nlp|vision|alignment|safety|interpretability)\b'
+      - '\b(alignment|interpretability|ai safety)\b'
+      - '\bapplied scientist\b'
+    # Patterns that only count at companies tagged ai-lab (where "Member of
+    # Technical Staff" usually means a research/engineering role on models).
+    title_ai_lab:
+      - '\bmember of (the )?technical staff\b'
+
+  - id: applied-ml
+    label: ML / AI Engineering
+    ai: true
+    engineering: true
+    title:
+      - '\bmachine learning\b'
+      - '\b(ml|ai|llm|genai|gen ai|nlp|deep learning) engineer'
+      - '\bai/ml\b'
+      - '\bml/ai\b'
+      - '\b(computer vision|perception|recommendation|ranking|search relevance)\b'
+      - '\bnlp\b'
+      - '\bgenerative ai\b'
+      - '\bagents? (engineer|developer)\b'
+      - '\bprompt engineer'
+
+  - id: data
+    label: Data
+    ai: false
+    engineering: true
+    title:
+      - '\bdata (scientist|engineer|engineering|platform|infrastructure)\b'
+      - '\banalytics engineer\b'
+      - '\bdata science\b'
+      - '\bquantitative (researcher|developer|analyst)\b'
+
+  - id: hardware
+    label: Hardware & Silicon
+    ai: false
+    engineering: true
+    title:
+      - '\b(asic|fpga|rtl|soc|silicon|chip|physical design|verification|dft|analog|mixed[- ]signal|hardware)\b.*\b(engineer|architect|designer|lead)\b'
+      - '\b(design|verification) engineer\b'
+
+  - id: swe
+    label: Software Engineering
+    ai: false
+    engineering: true
+    title:
+      - '\bsoftware\b'
+      - '\b(backend|back[- ]end|frontend|front[- ]end|full[- ]?stack|mobile|ios|android|web|platform|infrastructure|systems|distributed systems|security|site reliability|devops|cloud|firmware|embedded) (engineer|developer|architect)'
+      - '\bsre\b'
+      - '\bswe\b'
+      - '\bdeveloper\b'
+      - '\bprogrammer\b'
+      - '\bengineer(ing)? (i|ii|iii|iv|1|2|3|4)\b'
+      - '\b(member of )?technical staff\b'
+      - '\bforward[- ]deployed engineer\b'
+      - '\bsolutions? engineer\b'
+
+levels:
+  # Checked in this order; the first match wins. Default: mid.
+  - id: intern
+    title: ['\bintern(ship)?\b', '\bco-?op\b', '\bworking student\b', '\bplacement\b', '\bapprentice']
+  - id: new-grad
+    title: ['\bnew[- ]?grad', '\bgraduate\b', '\buniversity (grad|hire|recruiting)', '\bentry[- ]level\b', '\bearly[- ]career\b', '\bjunior\b', '\bjr\.?\b', '\bassociate (software|ml|data)', '\bengineer i\b', '\bengineer 1\b', '\b(20(2[6-9]))\b.*\b(grad|start)']
+  - id: management
+    title: ['\b(engineering|research|technical|ml|ai|software) manager\b', '\bmanager,', '\bhead of\b', '\bdirector\b', '\bvp\b', '\bvice president\b', '\bchief\b', '\bcto\b']
+  - id: staff+
+    title: ['(?<!technical )\bstaff\b', '\bprincipal\b', '\bdistinguished\b', '\bfellow\b', '\barchitect\b']
+  - id: senior
+    title: ['\bsenior\b', '\bsr\.?\b', '\blead\b', '\bengineer iii\b', '\bengineer 3\b', '\biii\b']
+
+# Skills shown as chips on each job and searchable on the site.
+# Display name -> regex, matched against title + description.
+skills:
+  vLLM: '\bvllm\b'
+  SGLang: '\bsglang\b'
+  TensorRT: '\btensorrt(-llm)?\b'
+  Triton: '\btriton\b'
+  CUDA: '\bcuda\b'
+  CUTLASS: '\bcutlass\b'
+  ROCm: '\brocm\b'
+  MLIR: '\bmlir\b'
+  XLA: '\bxla\b'
+  PyTorch: '\bpytorch\b'
+  JAX: '\bjax\b'
+  TensorFlow: '\btensorflow\b'
+  Ray: '(?<![-\w])ray(?![-\w])(?! ?(tracing|ban))'
+  Kubernetes: '\b(kubernetes|k8s)\b'
+  Slurm: '\bslurm\b'
+  NCCL: '\bnccl\b'
+  DeepSpeed: '\bdeepspeed\b'
+  Megatron: '\bmegatron\b'
+  ONNX: '\bonnx\b'
+  llama.cpp: '\bllama\.cpp\b'
+  LangChain: '\blangchain\b'
+  RAG: '\b(rag|retrieval[- ]augmented)\b'
+  RLHF: '\brlhf\b'
+  Spark: '\b(apache )?spark\b'
+  Rust: '\brust\b'
+  Go: '\b(golang|go \(golang\)|in go\b)'
+  C++: 'c\+\+'
+  Python: '\bpython\b'
+  TypeScript: '\btypescript\b'
+  Verilog: '\b(system)?verilog\b'

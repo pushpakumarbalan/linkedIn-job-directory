@@ -1,0 +1,60 @@
+{
+ "apiVersion": "1",
+ "jobs": [
+  {
+   "id": "11111111-aaaa",
+   "title": "Member of Technical Staff, Model Serving",
+   "department": "Engineering",
+   "team": "Applied",
+   "employmentType": "FullTime",
+   "location": "San Francisco",
+   "secondaryLocations": [
+    {
+     "location": "Seattle",
+     "address": {
+      "postalAddress": {
+       "addressCountry": "United States"
+      }
+     }
+    }
+   ],
+   "publishedAt": "2026-12-03T15:30:00.000+00:00",
+   "isListed": true,
+   "isRemote": false,
+   "workplaceType": "OnSite",
+   "address": {
+    "postalAddress": {
+     "addressCountry": "United States",
+     "addressLocality": "San Francisco",
+     "addressRegion": "California"
+    }
+   },
+   "jobUrl": "https://jobs.ashbyhq.com/openai/11111111-aaaa",
+   "applyUrl": "https://jobs.ashbyhq.com/openai/11111111-aaaa/application",
+   "descriptionHtml": "<p>Build the serving stack: continuous batching, speculative decoding, TensorRT-LLM.</p>",
+   "descriptionPlain": "Build the serving stack: continuous batching, speculative decoding, TensorRT-LLM.",
+   "compensation": {
+    "compensationTierSummary": "$310K \u2013 $460K \u2022 Offers Equity",
+    "scrapeableCompensationSalarySummary": "$310K - $460K"
+   }
+  },
+  {
+   "id": "22222222-bbbb",
+   "title": "New Grad Software Engineer, 2027",
+   "department": "Engineering",
+   "location": "Remote (US)",
+   "publishedAt": "2026-12-03T12:00:00.000+00:00",
+   "isListed": true,
+   "isRemote": true,
+   "workplaceType": "Remote",
+   "jobUrl": "https://jobs.ashbyhq.com/openai/22222222-bbbb",
+   "descriptionPlain": "Python and TypeScript."
+  },
+  {
+   "id": "33333333-cccc",
+   "title": "Hidden role",
+   "isListed": false,
+   "jobUrl": "https://jobs.ashbyhq.com/openai/3"
+  }
+ ]
+}
