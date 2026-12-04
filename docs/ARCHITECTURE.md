@@ -31,7 +31,7 @@ Everything runs on free GitHub infrastructure: Actions for the work, Pages for t
 | `pipeline/update.py` | Fetches every board in parallel (16 workers). A failing board keeps its previous jobs, so an outage never "closes" jobs. Workday boards refresh every 3 hours because they page 20 jobs per request. |
 | `pipeline/state.py` | Tracks when each job was first and last seen and when it closed. The first crawl of a new board is marked `backfill`, so a newly added company doesn't flood the "new jobs" table. Closed jobs are kept 30 days, then dropped. |
 | `pipeline/classify.py` | Applies `data/taxonomy.yaml`: role families from the title, extra AI tags from description keywords (only when the title is an engineering or research role), level from the title, skills from title and description. Descriptions are used only here and are never stored or published. |
-| `pipeline/sponsor.py` | Builds and queries the H-1B LCA employer table. Matching is exact on a normalized name, then by entity prefix ("Amazon" → "Amazon Web Services"), with overrides in `companies.yaml`. |
+| `pipeline/sponsor.py` | Builds and queries the H-1B LCA employer table. Matching is exact on a normalized name, then by entity prefix when the extra words are only corporate ones ("Amazon" → "Amazon Web Services", but never "Cohere" → "Cohere Health"), with overrides in `companies.yaml`. |
 | `pipeline/build.py` | Writes everything people see. |
 | `pipeline/discover.py` | Guesses board names for companies without one and accepts only confident matches; results go through a pull request. |
 | `site/` | Static page, plain HTML/CSS/JS, no build step. Filters live in the URL so every search is a shareable link. |

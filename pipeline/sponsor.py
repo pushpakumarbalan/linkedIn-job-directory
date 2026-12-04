@@ -31,7 +31,16 @@ _SUFFIXES = {
     "INC", "INCORPORATED", "LLC", "L L C", "LLP", "LP", "L P", "CORP", "CORPORATION", "CO", "COMPANY", "LTD",
     "LIMITED", "PLC", "PBC", "GMBH", "AG", "SA", "BV", "NV", "PC", "PLLC", "THE", "DBA", "USA", "US", "U S",
 }
-_PREFIX_MIN = 5  # shortest normalized name allowed to match employer entities by prefix
+# An employer entity matches a company by prefix only when every extra word is
+# a generic corporate word: "AMAZON WEB SERVICES" and "GOOGLE PUBLIC SECTOR"
+# count, "COHERE HEALTH" (a different company) does not.
+_ENTITY_WORDS = {
+    "US", "USA", "AMERICA", "AMERICAS", "NORTH", "GLOBAL", "INTERNATIONAL", "HOLDINGS", "GROUP", "TECHNOLOGIES",
+    "TECHNOLOGY", "TECH", "SYSTEMS", "SOFTWARE", "LABS", "LAB", "SERVICES", "SERVICE", "SOLUTIONS", "COM", "WEB",
+    "CLIENT", "PUBLIC", "SECTOR", "DEVELOPMENT", "CENTER", "CENTRE", "OPCO", "OPERATIONS", "OPERATING", "PLATFORMS",
+    "PAYMENTS", "CLOUD", "DIGITAL", "ENTERPRISE", "ENTERPRISES", "RESEARCH", "AI", "INFORMATION", "NETWORKS",
+    "INDIA", "CANADA", "DATA", "CENTERS",
+}
 
 
 def normalize(name: str) -> str:
@@ -88,13 +97,13 @@ class Lookup:
                 continue
             if k in self.employers:
                 keys.add(k)
-            # Entities that start with the company's full name ("AMAZON" ->
-            # "AMAZON WEB SERVICES"). Short names are skipped: "BOX" would
-            # also match "BOX ELDER COUNTY SCHOOL DISTRICT".
-            if len(k) >= _PREFIX_MIN or " " in k:
-                for cand in self._by_first.get(k.split(" ", 1)[0], []):
-                    if cand.startswith(k + " ") and len(cand.split()) <= len(k.split()) + 3:
-                        keys.add(cand)
+            # Entities that start with the company's full name followed only by
+            # corporate words ("AMAZON" -> "AMAZON WEB SERVICES", "UBER" ->
+            # "UBER TECHNOLOGIES"), never "BOX ELDER COUNTY SCHOOL DISTRICT".
+            for cand in self._by_first.get(k.split(" ", 1)[0], []):
+                extra = cand[len(k) + 1:].split() if cand.startswith(k + " ") else None
+                if extra and len(extra) <= 3 and all(w in _ENTITY_WORDS for w in extra):
+                    keys.add(cand)
         if not keys:
             return None
         per_fy = Counter()
@@ -176,8 +185,9 @@ def build(xlsx_paths: dict[int, list[Path]], out: Path = LCA_FILE) -> dict:
             "t": [t for t, _ in titles[key].most_common(3)],
         }
     out.parent.mkdir(parents=True, exist_ok=True)
-    with gzip.open(out, "wt", encoding="utf-8") as f:
-        json.dump(employers, f, separators=(",", ":"), sort_keys=True)
+    payload = json.dumps(employers, separators=(",", ":"), sort_keys=True).encode("utf-8")
+    with open(out, "wb") as raw, gzip.GzipFile(filename="", fileobj=raw, mode="wb", mtime=0) as f:
+        f.write(payload)  # mtime=0: rebuilding from the same files gives identical bytes
     return {"employers": len(employers), "cases": len(seen_cases)}
 
 

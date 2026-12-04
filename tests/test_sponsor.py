@@ -26,6 +26,9 @@ EMPLOYERS = {
     "BOX": {"n": "Box, Inc.", "fy": {"2025": 20}, "w": 170000, "t": []},
     "BOX ELDER COUNTY SCHOOL DISTRICT": {"n": "Box Elder County School District", "fy": {"2025": 5}, "w": 50000, "t": []},
     "META PLATFORMS": {"n": "Meta Platforms, Inc.", "fy": {"2026": 2000}, "w": 210000, "t": []},
+    "AMAZON ADVERTISING": {"n": "Amazon Advertising LLC", "fy": {"2026": 10}, "w": 1, "t": []},
+    "COHERE US": {"n": "Cohere US, Inc.", "fy": {"2026": 37}, "w": 1, "t": []},
+    "COHERE HEALTH": {"n": "Cohere Health, Inc.", "fy": {"2026": 20}, "w": 1, "t": []},
 }
 
 
@@ -36,8 +39,8 @@ def test_lookup_exact_prefix_and_aliases():
     assert lk.find({"name": "Anthropic"})["by_fy"] == {"2026": 40}
     # Short names don't prefix-match unrelated employers.
     assert lk.find({"name": "Box"})["total"] == 20
-    # "Meta" needs an alias for its legal name.
-    assert lk.find({"name": "Meta"}) is None
+    # "Platforms" is a corporate word, so "Meta" finds "Meta Platforms" on its own.
+    assert lk.find({"name": "Meta"})["total"] == 2000
     assert lk.find({"name": "Meta", "aliases": ["Meta Platforms"]})["total"] == 2000
     assert lk.find({"name": "Unknown Startup"}) is None
 
@@ -90,3 +93,25 @@ def test_find_links_reads_dol_page(monkeypatch):
     links = lca_cli.find_links()
     assert links[(2026, 4)] == "https://www.dol.gov/media/LCA_Disclosure_Data_FY2026_Q4.xlsx"
     assert links[(2025, 1)].endswith("/pdfs/LCA_Disclosure_Data_FY2025_Q1.xlsx")
+
+
+def test_prefix_match_needs_corporate_words():
+    lk = Lookup(EMPLOYERS, [2026, 2025])
+    # "AMAZON ADVERTISING" isn't counted: "ADVERTISING" isn't a corporate word.
+    assert lk.find({"name": "Amazon"})["total"] == 2200
+    cohere = lk.find({"name": "Cohere"})
+    assert cohere["total"] == 37 and cohere["entities"] == ["Cohere US, Inc."]
+    assert lk.find({"name": "Cohere Health"})["total"] == 20
+
+
+def test_build_is_reproducible(tmp_path):
+    openpyxl = pytest.importorskip("openpyxl")
+    wb = openpyxl.Workbook()
+    wb.active.append(["CASE_NUMBER", "CASE_STATUS", "VISA_CLASS", "EMPLOYER_NAME"])
+    wb.active.append(["I-1", "Certified", "H-1B", "Acme, Inc."])
+    x = tmp_path / "LCA_Disclosure_Data_FY2026_Q1.xlsx"
+    wb.save(x)
+    a, b = tmp_path / "a.json.gz", tmp_path / "b.json.gz"
+    build({2026: [x]}, a)
+    build({2026: [x]}, b)
+    assert a.read_bytes() == b.read_bytes()

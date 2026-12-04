@@ -538,6 +538,8 @@
   slug: cohere
   tags:
   - ai-lab
+  lca_entities:
+  - Cohere US, Inc.
 - name: Cohere Health
   ats: greenhouse
   slug: coherehealth

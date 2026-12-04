@@ -48,6 +48,7 @@ Source: U.S. Department of Labor, Office of Foreign Labor Certification, LCA dis
 
 - Counted: cases with visa class `H-1B` and a status starting with `Certified` (including "Certified - Withdrawn"), de-duplicated by case number.
 - `median_wage`: median of the offered wage (or prevailing wage when missing), converted to a yearly amount.
+- Data: every quarterly disclosure file for the configured fiscal years (DOL publishes one file per quarter).
 - Employer names are normalized (case, punctuation and suffixes like Inc/LLC/Corp removed) and matched to companies as described in [ARCHITECTURE.md](ARCHITECTURE.md). `entities` lists exactly which DOL employer names were counted, so every number can be checked.
 
 **Limits.** An LCA is filed before an H-1B petition; it is not a visa approval, and it says nothing about whether a specific role sponsors. Name matching can be wrong for companies with common names. Treat the number as a research starting point.
